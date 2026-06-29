@@ -1,0 +1,1270 @@
+<!-- PART 4: HANDS-ON 1 - BUILDING YOUR FIRST STATELESS AI APPLICATION (45-60 Minutes) -->
+
+<!-- Slide 1: Title Slide (Hands-on 1 Vibe Coding) -->
+<section data-section="Hands-on 1" id="slide-part4-intro">
+  <div class="slide-content-wrapper" style="justify-content: center; text-align: center; position: relative;">
+    <div class="animated-element fadeInUp">
+      <div class="slide-subtitle" style="font-size: 1.4rem;">Hands-on 1</div>
+      <h1 style="font-size: 3.8rem !important; margin-bottom: 0.2em !important;">Stateless Resume Reviewer</h1>
+      <h3 style="font-size: 2rem !important; color: #FFFFFF; font-weight: 500 !important; margin-bottom: 1.5em !important; background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Building Your First Stateless AI Application
+      </h3>
+      <p style="font-size: 1.3rem !important; max-width: 800px; margin: 0 auto 2.5rem auto !important; color: var(--text-muted);">
+        Interactive Vibe Coding: Writing AI Prompts to Generate a Production-Grade Agent
+      </p>
+    </div>
+
+    <!-- Info banner -->
+    <div class="animated-element fadeInUp delay-4" style="display:flex; justify-content:center; gap: 2rem; font-family:var(--font-heading); font-weight:600; font-size:1.1rem; color:#FFFFFF;">
+      <span style="border-right: 1px solid var(--card-border); padding-right: 2rem;">⏱ Duration: <strong>45-60 min</strong></span>
+      <span>💻 Method: <strong>Vibe Coding (AI-Prompt Driven)</strong></span>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Welcome to Hands-on 1. We are using vibe coding. Instead of typing python lines manually, you will use the AI Prompts on the left of each slide to instruct your AI editor (like Cursor) to generate the code. On the right, we will study the system logic.
+  </aside>
+</section>
+
+<!-- Slide A: Application Overview (What We Are Building) -->
+<section data-section="Hands-on 1" id="slide-hands-on-1-overview">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">App Overview</div>
+      <h2>Stateless Resume Reviewer</h2>
+      <p>A production-style application that evaluates resume text using a structured AI agent pipeline.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Pane: Input Screen Mockup -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem !important;">Student Input Experience</h4>
+            <p style="font-size: 0.8rem !important; color: var(--text-dim); margin-bottom: 1.0rem !important;">Paste any raw resume plain text into the local app interface:</p>
+            
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); padding: 0.8rem; border-radius: 8px; font-family: monospace; font-size: 0.75rem; color: var(--text-muted); min-height: 120px; line-height: 1.4;">
+              <strong>Naman Mukund</strong><br>
+              Software Engineer | Python, React, AWS<br>
+              - Designed microservices for scalable data pipelines.<br>
+              - Optimized API response latency by 40%...
+            </div>
+          </div>
+          
+          <button style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border: none; border-radius: 6px; color: #FFFFFF; font-family: var(--font-heading); font-weight: 700; padding: 0.8rem; font-size: 0.9rem; cursor: not-allowed; width: 100%; box-shadow: 0 0 15px rgba(79, 70, 229, 0.3);">
+            Review Resume (Execute Agent)
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Pane: Output Screen Mockup -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary); justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.8rem !important;">Structured Recruiter Agent Analysis</h4>
+            
+            <!-- ATS Score Badge -->
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+              <div style="width: 45px; height: 45px; border-radius: 50%; border: 3px solid var(--secondary); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #FFFFFF; box-shadow: 0 0 10px var(--secondary-glow);">
+                85
+              </div>
+              <div>
+                <strong style="color: #FFFFFF; font-size: 0.85rem; display: block;">ATS Score (Pydantic validated)</strong>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Strong fit for senior software roles</span>
+              </div>
+            </div>
+
+            <!-- Strengths / Weaknesses / Recommendations Lists -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; font-size: 0.72rem;">
+              <div>
+                <strong style="color: var(--success); display: block; margin-bottom: 0.2rem;">✔ Strengths</strong>
+                <ul style="list-style: none; padding-left: 0; margin: 0; color: var(--text-muted); line-height: 1.3;">
+                  <li>• Strong cloud engineering experience</li>
+                  <li>• Quantifiable business impact metrics</li>
+                </ul>
+              </div>
+              <div>
+                <strong style="color: var(--danger); display: block; margin-bottom: 0.2rem;">✖ Weaknesses</strong>
+                <ul style="list-style: none; padding-left: 0; margin: 0; color: var(--text-muted); line-height: 1.3;">
+                  <li>• Lacks explicit system design keys</li>
+                  <li>• No unit testing metrics mentioned</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div style="margin-top: 0.8rem; border-top: 1px solid var(--card-border); padding-top: 0.5rem; font-size: 0.72rem;">
+              <strong style="color: var(--highlight); display: block; margin-bottom: 0.2rem;">➔ Recommendations</strong>
+              <span style="color: var(--text-muted);">Add explicit details on microservice system design and code quality practices.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    In this slide, we describe what the application does from a user perspective. The student pastes raw text, clicks Review, and receives a rich, structured evaluation containing score, strengths, weaknesses, and next-steps recommendations.
+  </aside>
+</section>
+
+<!-- Slide B: Application Architecture (How it Works) -->
+<section data-section="Hands-on 1" id="slide-hands-on-1-architecture">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">App Architecture</div>
+      <h2>Under the Hood: LangGraph Dataflow</h2>
+      <p>How state variables move through schemas, prompt constants, and agent nodes.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Component Flowchart -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <h4 style="color: var(--primary); margin-bottom: 0.5rem !important;">Component Dataflow</h4>
+          <p style="font-size: 0.78rem !important; color: var(--text-muted); margin-bottom: 0.5rem !important;">How the Python files we are building interact during an execution run:</p>
+          
+          <div style="display: flex; justify-content: center; align-items: center; flex-grow: 1;">
+            <svg viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 160px; width: 100%;">
+              <!-- Paths -->
+              <path d="M140 25 V45 M140 70 V90 M140 115 V135" stroke="var(--primary)" stroke-width="1.5" />
+              <!-- Bidirectional loops for API/Schema bindings -->
+              <path d="M70 102.5 H30 V147.5 H70" stroke="var(--card-border)" stroke-width="1" stroke-dasharray="2 2" />
+              <path d="M210 102.5 H250 V147.5 H210" stroke="var(--card-border)" stroke-width="1" stroke-dasharray="2 2" />
+
+              <!-- User Input -->
+              <rect x="90" y="5" width="100" height="20" rx="3" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="140" y="17" text-anchor="middle" font-size="7" fill="var(--text-muted)">User Input (Resume text)</text>
+
+              <!-- State Dictionary (state.py) -->
+              <rect x="80" y="45" width="120" height="25" rx="4" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 3px var(--secondary-glow));" />
+              <text x="140" y="57" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">ResumeState (state.py)</text>
+              <text x="140" y="65" text-anchor="middle" font-size="6" fill="var(--text-dim)">Shared graph dictionary RAM</text>
+
+              <!-- review_resume Node (nodes.py) -->
+              <rect x="70" y="90" width="140" height="25" rx="4" fill="rgba(79,70,229,0.05)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="140" y="102" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="600">review_resume() (nodes.py)</text>
+              <text x="140" y="110" text-anchor="middle" font-size="6" fill="var(--text-dim)">Executes evaluation and LLM API call</text>
+
+              <!-- Pydantic Schema (models.py) -->
+              <rect x="5" y="135" width="70" height="25" rx="3" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="40" y="147" text-anchor="middle" font-size="6" fill="var(--text-muted)">models.py</text>
+              <text x="40" y="155" text-anchor="middle" font-size="5" fill="var(--text-dim)">Output Schema</text>
+
+              <!-- LLM API Endpoint -->
+              <rect x="100" y="135" width="80" height="25" rx="3" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="140" y="147" text-anchor="middle" font-size="6" fill="var(--secondary)" font-weight="700">LLM (API Call)</text>
+              <text x="140" y="155" text-anchor="middle" font-size="5" fill="var(--text-dim)">OpenAI / Ollama / NIM</text>
+
+              <!-- Recruiter Prompts (prompts.py) -->
+              <rect x="205" y="135" width="70" height="25" rx="3" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="240" y="147" text-anchor="middle" font-size="6" fill="var(--text-muted)">prompts.py</text>
+              <text x="240" y="155" text-anchor="middle" font-size="5" fill="var(--text-dim)">RECRUITER_PROMPT</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Compiled Graph -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary); justify-content: space-between;">
+          <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Compiled Execution Graph</h4>
+          <p style="font-size: 0.78rem !important; color: var(--text-muted); margin-bottom: 0.5rem !important;">The final compiled state machine that dictates the graph run execution path:</p>
+          
+          <div style="display: flex; justify-content: center; align-items: center; flex-grow: 1;">
+            <svg viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 160px; width: 100%;">
+              <!-- Nodes -->
+              <!-- START Node -->
+              <circle cx="50" cy="90" r="22" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="50" y="93" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">START</text>
+              
+              <!-- Reviewer Node -->
+              <rect x="100" y="70" width="80" height="40" rx="6" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+              <text x="140" y="90" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">reviewer</text>
+              <text x="140" y="100" text-anchor="middle" font-size="6" fill="var(--text-muted)">review_resume</text>
+
+              <!-- END Node -->
+              <circle cx="230" cy="90" r="22" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="230" y="93" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">END</text>
+
+              <!-- Edges -->
+              <path d="M72 90 H100 M95 87 L100 90 L95 93 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+              <path d="M180 90 H208 M203 87 L208 90 L203 93 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    On the left, we map out the functional component files: State holds context, nodes write logic, models restrict formatting, and prompts guide LLM APIs. On the right is the compiled execution graph from graph.py: START connects to reviewer node, which updates the state and completes at END.
+  </aside>
+</section>
+
+<!-- Slide C: Development Roadmap -->
+<section data-section="Hands-on 1" id="slide-hands-on-1-roadmap">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Building Roadmap</div>
+      <h2>6 Steps to a Working Agent</h2>
+      <p>We'll build one file at a time. Each file has one job — just like the kitchen analogy.</p>
+    </div>
+
+    <!-- 3x2 Step Grid -->
+    <div class="dashboard-grid animated-element scaleIn delay-2" style="grid-template-columns: repeat(3, 1fr); gap: 0.9rem;">
+
+      <!-- Step 1 -->
+      <div class="presentation-card glass-panel" style="padding: 0.9rem; justify-content: space-between;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #FFF; flex-shrink: 0;">1</div>
+            <h4 style="color: #FFFFFF; font-size: 0.95rem !important; margin: 0 !important;">state.py</h4>
+          </div>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.4; margin: 0 !important;">
+            Define what the agent needs to know — resume text, ATS score, strengths, weaknesses.
+          </p>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.35rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--text-dim);">🧠 The agent's memory layout</div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="presentation-card glass-panel" style="padding: 0.9rem; justify-content: space-between;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #FFF; flex-shrink: 0;">2</div>
+            <h4 style="color: #FFFFFF; font-size: 0.95rem !important; margin: 0 !important;">prompts.py</h4>
+          </div>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.4; margin: 0 !important;">
+            Write the instructions the LLM will follow — "You are a resume reviewer. Evaluate this..."
+          </p>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.35rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--text-dim);">📝 The agent's playbook</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="presentation-card glass-panel" style="padding: 0.9rem; justify-content: space-between;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #FFF; flex-shrink: 0;">3</div>
+            <h4 style="color: #FFFFFF; font-size: 0.95rem !important; margin: 0 !important;">models.py</h4>
+          </div>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.4; margin: 0 !important;">
+            Define the output shape — the LLM must return a score, a list of strengths, etc. No freeform text.
+          </p>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.35rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--text-dim);">📐 The output contract</div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="presentation-card glass-panel" style="padding: 0.9rem; justify-content: space-between;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #000; flex-shrink: 0;">4</div>
+            <h4 style="color: #FFFFFF; font-size: 0.95rem !important; margin: 0 !important;">nodes.py</h4>
+          </div>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.4; margin: 0 !important;">
+            Write the function that actually calls the LLM — takes state in, returns results out.
+          </p>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.35rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--text-dim);">⚙️ The worker function</div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="presentation-card glass-panel" style="padding: 0.9rem; justify-content: space-between;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #000; flex-shrink: 0;">5</div>
+            <h4 style="color: #FFFFFF; font-size: 0.95rem !important; margin: 0 !important;">graph.py</h4>
+          </div>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.4; margin: 0 !important;">
+            Wire the nodes together — START → reviewer → END. Compile into a runnable app.
+          </p>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.35rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--text-dim);">🔗 The assembly line</div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="presentation-card glass-panel highlighted" style="padding: 0.9rem; justify-content: space-between; border-color: var(--secondary);">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--success); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #000; flex-shrink: 0;">6</div>
+            <h4 style="color: #FFFFFF; font-size: 0.95rem !important; margin: 0 !important;">app.py</h4>
+          </div>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.4; margin: 0 !important;">
+            Build the Streamlit UI — a text box, a button, and a results display. That's it.
+          </p>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.35rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--secondary); font-weight: 700;">🖥️ What the user sees</div>
+      </div>
+
+    </div>
+
+    <!-- Flow Summary -->
+    <div class="animated-element fadeInUp delay-4" style="margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; flex-wrap: wrap;">
+      <span style="background: rgba(79,70,229,0.12); border: 1px solid var(--primary); padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.65rem; font-weight: 700; color: var(--primary);">state.py</span>
+      <span style="color: var(--text-dim); font-size: 0.7rem;">→</span>
+      <span style="background: rgba(79,70,229,0.12); border: 1px solid var(--primary); padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.65rem; font-weight: 700; color: var(--primary);">prompts.py</span>
+      <span style="color: var(--text-dim); font-size: 0.7rem;">→</span>
+      <span style="background: rgba(79,70,229,0.12); border: 1px solid var(--primary); padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.65rem; font-weight: 700; color: var(--primary);">models.py</span>
+      <span style="color: var(--text-dim); font-size: 0.7rem;">→</span>
+      <span style="background: rgba(6,182,212,0.12); border: 1px solid var(--secondary); padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.65rem; font-weight: 700; color: var(--secondary);">nodes.py</span>
+      <span style="color: var(--text-dim); font-size: 0.7rem;">→</span>
+      <span style="background: rgba(6,182,212,0.12); border: 1px solid var(--secondary); padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.65rem; font-weight: 700; color: var(--secondary);">graph.py</span>
+      <span style="color: var(--text-dim); font-size: 0.7rem;">→</span>
+      <span style="background: rgba(16,185,129,0.12); border: 1px solid var(--success); padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.65rem; font-weight: 700; color: var(--success);">app.py ✅</span>
+    </div>
+  </div>
+  <aside class="notes">
+    Walk through the flow quickly — each step has its own dedicated slide next. This is just the overview so they see the full picture before diving in. Emphasize: 6 small files, not one giant script.
+  </aside>
+</section>
+
+
+
+          <h4 style="font-size: 0.95rem !important; margin: 0.2rem 0 !important; color:#FFFFFF;">state.py</h4>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.3;">Define the keys that represent our workflow state RAM.</p>
+          <div style="margin-top: 0.5rem; background: rgba(0,0,0,0.25); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.58rem; color: var(--secondary); white-space: pre-wrap; text-align: left; border: 1px solid var(--card-border); line-height: 1.35; overflow-x: auto;">class ResumeState(TypedDict):
+    resume: str
+    ats_score: int
+    strengths: list[str]
+    weaknesses: list[str]
+    recommendations: list[str]</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--text-dim);">Creates data keys</div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="presentation-card glass-panel" style="padding: 0.8rem; justify-content: space-between;">
+        <div>
+          <span style="color: var(--secondary); font-weight: 800; font-size: 0.75rem;">STEP 2 & 3</span>
+          <h4 style="font-size: 0.95rem !important; margin: 0.2rem 0 !important; color:#FFFFFF;">prompts.py & models.py</h4>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.3;">Define the evaluation prompt instructions & Pydantic output constraints.</p>
+          <div style="margin-top: 0.5rem; background: rgba(0,0,0,0.25); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.58rem; color: var(--secondary); white-space: pre-wrap; text-align: left; border: 1px solid var(--card-border); line-height: 1.35; overflow-x: auto;"># prompts.py
+PROMPT = "Review: {resume}"
+
+# models.py
+class ResumeReview(BaseModel):
+    ats_score: int
+    strengths: list[str]</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--text-dim);">Controls output form</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="presentation-card glass-panel" style="padding: 0.8rem; justify-content: space-between;">
+        <div>
+          <span style="color: var(--secondary); font-weight: 800; font-size: 0.75rem;">STEP 4</span>
+          <h4 style="font-size: 0.95rem !important; margin: 0.2rem 0 !important; color:#FFFFFF;">nodes.py</h4>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.3;">Write functions that accept state, call models, and return updates.</p>
+          <div style="margin-top: 0.5rem; background: rgba(0,0,0,0.25); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.58rem; color: var(--secondary); white-space: pre-wrap; text-align: left; border: 1px solid var(--card-border); line-height: 1.35; overflow-x: auto;">def review_resume(state):
+    llm = ChatOpenAI()
+    structured_llm = llm.with_structured_output(ResumeReview)
+    result = structured_llm.invoke(state["resume"])
+    return {"ats_score": result.ats_score}</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--text-dim);">Executes node logic</div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="presentation-card glass-panel" style="padding: 0.8rem; justify-content: space-between;">
+        <div>
+          <span style="color: var(--secondary); font-weight: 800; font-size: 0.75rem;">STEP 5</span>
+          <h4 style="font-size: 0.95rem !important; margin: 0.2rem 0 !important; color:#FFFFFF;">graph.py</h4>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.3;">Initialize StateGraph, add nodes & edges, and compile to an executable app.</p>
+          <div style="margin-top: 0.5rem; background: rgba(0,0,0,0.25); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.58rem; color: var(--secondary); white-space: pre-wrap; text-align: left; border: 1px solid var(--card-border); line-height: 1.35; overflow-x: auto;">builder = StateGraph(ResumeState)
+builder.add_node("reviewer", review_resume)
+builder.add_edge(START, "reviewer")
+builder.add_edge("reviewer", END)
+app = builder.compile()</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--text-dim);">Assembles graph</div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary); padding: 0.8rem; justify-content: space-between;">
+        <div>
+          <span style="color: var(--secondary); font-weight: 800; font-size: 0.75rem;">STEP 6</span>
+          <h4 style="font-size: 0.95rem !important; margin: 0.2rem 0 !important; color:#FFFFFF;">app.py</h4>
+          <p style="font-size: 0.72rem !important; color: var(--text-muted); line-height: 1.3;">Create Streamlit user interface to trigger graph execution with user inputs.</p>
+          <div style="margin-top: 0.5rem; background: rgba(0,0,0,0.25); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.58rem; color: var(--secondary); white-space: pre-wrap; text-align: left; border: 1px solid var(--card-border); line-height: 1.35; overflow-x: auto;">text = st.text_area("Resume Text")
+if st.button("Review"):
+    response = app.invoke({"resume": text})
+    st.write(response["ats_score"])</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--secondary); font-weight: 700;">Local UI Dashboard</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    We organize our coding steps modularly: first defining State, then instructions and models, writing the function node, assembling the Graph, and wrapping it in Streamlit. This reflects professional production engineering practices rather than throwaway scripts.
+  </aside>
+</section>
+
+<!-- Slide: Free LLM Providers -->
+<section data-section="Hands-on 1" id="slide-llm-providers">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">LLM Access Options</div>
+      <h2>Free & Local LLM Providers</h2>
+      <p>Configure your environment to run models locally or tap into high-performance free developer endpoints.</p>
+    </div>
+
+    <div class="dashboard-grid animated-element scaleIn delay-2">
+      <!-- Ollama -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between;">
+        <div>
+          <div class="card-header-row" style="margin-bottom: 0.8rem;">
+            <div class="card-icon-wrapper" style="color: var(--secondary);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.15rem !important;">Ollama</h3>
+              <span class="card-subtitle" style="font-size: 0.65rem;">100% Local & Offline</span>
+            </div>
+          </div>
+          <p style="font-size: 0.78rem !important; color: var(--text-muted); line-height: 1.35; margin-bottom: 0.6rem !important;">Run open-source models completely locally on your machine with zero latency and full privacy.</p>
+          <div style="background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.65rem; color: var(--secondary); border: 1px solid var(--card-border); text-align: left; line-height: 1.3;">
+# Run model locally
+ollama run llama3
+
+# Base URL in code:
+http://localhost:11434/v1</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.68rem; color: var(--text-dim);">Requires local install</div>
+      </div>
+
+      <!-- OpenRouter -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between;">
+        <div>
+          <div class="card-header-row" style="margin-bottom: 0.8rem;">
+            <div class="card-icon-wrapper" style="color: var(--primary);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.15rem !important;">OpenRouter</h3>
+              <span class="card-subtitle" style="font-size: 0.65rem;">Free Tier Cloud Models</span>
+            </div>
+          </div>
+          <p style="font-size: 0.78rem !important; color: var(--text-muted); line-height: 1.35; margin-bottom: 0.6rem !important;">Access top cloud models (Gemini Flash, Llama 3) via a single unified API with generous free endpoints.</p>
+          <div style="background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.65rem; color: var(--primary); border: 1px solid var(--card-border); text-align: left; line-height: 1.3;">
+# Unified API Endpoint
+https://openrouter.ai/api/v1
+
+# Selected Models:
+google/gemini-flash-1.5-free</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.68rem; color: var(--text-dim);">Requires API Key</div>
+      </div>
+
+      <!-- NVIDIA NIM -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between;">
+        <div>
+          <div class="card-header-row" style="margin-bottom: 0.8rem;">
+            <div class="card-icon-wrapper" style="color: var(--highlight);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 22 22 22"></polygon></svg>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.15rem !important;">NVIDIA NIM</h3>
+              <span class="card-subtitle" style="font-size: 0.65rem;">Enterprise NIM Endpoints</span>
+            </div>
+          </div>
+          <p style="font-size: 0.78rem !important; color: var(--text-muted); line-height: 1.35; margin-bottom: 0.6rem !important;">Experience high-throughput model inference using NVIDIA's optimized developer credits on build.nvidia.com.</p>
+          <div style="background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.65rem; color: var(--highlight); border: 1px solid var(--card-border); text-align: left; line-height: 1.3;">
+# High Speed Endpoints
+https://integrate.api.nvidia.com/v1
+
+# Selected Models:
+meta/llama3-70b-instruct</div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.68rem; color: var(--text-dim);">Requires Developer Account</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Before setting up the project, here are the free and local LLM alternatives. We can run models locally using Ollama, or connect to free cloud tiers like OpenRouter and NVIDIA NIM. This gives us flexible infrastructure options.
+  </aside>
+</section>
+
+<!-- Slide 2: Project Setup (requirements.txt & .env) -->
+<section data-section="Hands-on 1" id="slide-project-setup-prompts">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Project Setup</div>
+      <h2>Environment & Setup</h2>
+      <p>Instruct your AI assistant to configure the workspace dependencies and settings.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Create a new directory `resume-review-agent`.
+Inside it, create:
+1. `requirements.txt` with: `langgraph`, `langchain-openai`, `streamlit`, `pydantic`, `python-dotenv`.
+2. `.env` with api key and base URL placeholders for OpenAI, OpenRouter, NVIDIA, and Ollama.
+Provide the terminal command to install everything."</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Project Directory Setup</strong>: Configures a modular project workspace separate from slide code.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Requirements Manifest</strong>: Downloads libraries for workflows (`langgraph`), APIs (`langchain-openai`), structure (`pydantic`), and layouts (`streamlit`).
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Multi-Provider Env</strong>: Provisions base URLs and keys for API networks (OpenRouter, NIM) and local runtimes (Ollama).
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">Workspace Directory & Files</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- Root Folder -->
+                <rect x="5" y="30" width="100" height="40" rx="6" fill="rgba(79,70,229,0.06)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="55" y="55" text-anchor="middle" font-size="9" fill="#FFFFFF" font-weight="600">resume-review/</text>
+                
+                <!-- Paths -->
+                <path d="M105 50 H135" stroke="var(--card-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path d="M135 25 V75" stroke="var(--card-border)" stroke-width="1.5" />
+                <path d="M135 25 H160" stroke="var(--card-border)" stroke-width="1.5" />
+                <path d="M135 75 H160" stroke="var(--card-border)" stroke-width="1.5" />
+                
+                <!-- requirements.txt -->
+                <rect x="160" y="5" width="120" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="220" y="22" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="600">requirements.txt</text>
+                <text x="220" y="34" text-anchor="middle" font-size="7" fill="var(--text-muted)">langgraph, streamlit, openai</text>
+                
+                <!-- .env -->
+                <rect x="160" y="55" width="120" height="40" rx="4" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+                <text x="220" y="72" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="600">.env</text>
+                <text x="220" y="84" text-anchor="middle" font-size="7" fill="var(--text-muted)">OPENAI_API_KEY=...</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Copy the prompt on the left and paste it into your AI assistant. It will generate the requirements.txt and a .env file templates. On the right, we see the dependencies required for our graph runtime.
+  </aside>
+</section>
+
+<!-- Slide 3: Step 1 - state.py (Temporary State Schema) -->
+<section data-section="Hands-on 1" id="slide-step1-state-prompt">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 1</div>
+      <h2>Creating the Graph State</h2>
+      <p>Defining how data flows between our workflow nodes.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Create `state.py`.
+Define a `ResumeState` TypedDict to store:
+- `resume` (string)
+- `ats_score` (integer)
+- `strengths` (list of strings)
+- `weaknesses` (list of strings)
+- `recommendations` (list of strings)"</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>State Definition</strong>: Creates the single data object passed along node pipelines.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Data Lifecycle</strong>: The dictionary keys hold intermediate inputs (resume text) and final outputs (scores, recommendation logs).
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Stateless Lifespan</strong>: Created on call, mutated by node functions, and completely erased once the final return completes.
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">ResumeState Schema (Graph Memory RAM)</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- Inputs -->
+                <rect x="5" y="30" width="80" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="45" y="50" text-anchor="middle" font-size="8" fill="var(--text-muted)" font-weight="600">INPUT DATA</text>
+                <text x="45" y="60" text-anchor="middle" font-size="7" fill="var(--text-dim)">resume (str)</text>
+                
+                <!-- Arrow -->
+                <path d="M85 50 H115 M110 47 L115 50 L110 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- Central State Graph Box -->
+                <rect x="115" y="10" width="110" height="80" rx="6" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+                <text x="170" y="25" text-anchor="middle" font-size="9" fill="#FFFFFF" font-weight="700">ResumeState</text>
+                <line x1="120" y1="32" x2="220" y2="32" stroke="var(--secondary)" stroke-width="0.75" />
+                <text x="125" y="44" font-size="7" fill="#FFFFFF">■ resume: str</text>
+                <text x="125" y="54" font-size="7" fill="#FFFFFF">■ ats_score: int</text>
+                <text x="125" y="64" font-size="7" fill="#FFFFFF">■ strengths: list[str]</text>
+                <text x="125" y="74" font-size="7" fill="#FFFFFF">■ weaknesses: list[str]</text>
+                <text x="125" y="84" font-size="7" fill="#FFFFFF">■ recommendations: list[str]</text>
+                
+                <!-- Arrow -->
+                <path d="M225 50 H255 M250 47 L255 50 L250 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- Outputs -->
+                <rect x="255" y="30" width="80" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="295" y="50" text-anchor="middle" font-size="8" fill="var(--text-muted)" font-weight="600">OUTPUT RESULTS</text>
+                <text x="295" y="60" text-anchor="middle" font-size="7" fill="var(--text-dim)">ats_score, lists</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Copy the prompt on the left to write state.py. On the right, we explain the system logic: LangGraph uses this State dictionary to pass variables between functions. Since there is no database connected, it's temporary state.
+  </aside>
+</section>
+
+<!-- Slide 4: Step 2 - prompts.py (Recruiter Instruction Prompt) -->
+<section data-section="Hands-on 1" id="slide-step2-prompts-prompt">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 2</div>
+      <h2>Writing Recruiter Prompts</h2>
+      <p>Setting up clear instructions for our evaluation agent.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Create `prompts.py`.
+Define a constant `RECRUITER_PROMPT` instructing a persona:
+1. Review an input resume using a `{resume}` placeholder.
+2. Evaluate and output: ATS Score, Strengths, Weaknesses, and Recommendations."</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Instruction Isolation</strong>: Stores prompts as constant files separate from Python code variables for easy updates.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>String Interpolation</strong>: Registers the `{resume}` placeholder for standard python `.format()` execution.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Persona Design</strong>: Directs the LLM role as a Technical Recruiter, forcing objective ratings instead of generic responses.
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">String Template Interpolation Flow</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- resume source -->
+                <rect x="5" y="30" width="85" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="47" y="48" text-anchor="middle" font-size="8" fill="var(--text-muted)">State Source</text>
+                <text x="47" y="58" text-anchor="middle" font-size="7" fill="var(--primary)" font-weight="700">state['resume']</text>
+                
+                <!-- Path into format -->
+                <path d="M90 50 H120 M115 47 L120 50 L115 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- prompt template box -->
+                <rect x="120" y="15" width="105" height="70" rx="6" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+                <text x="172" y="30" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">RECRUITER_PROMPT</text>
+                <rect x="128" y="38" width="88" height="38" rx="2" fill="rgba(255,255,255,0.03)" stroke="var(--card-border)" stroke-width="0.5" />
+                <text x="172" y="48" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">"You are a recruiter..."</text>
+                <text x="172" y="58" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-weight="bold">.format(resume=...)</text>
+                
+                <!-- Path into formatted output -->
+                <path d="M225 50 H255 M250 47 L255 50 L250 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- final prompt to LLM -->
+                <rect x="255" y="30" width="80" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="295" y="48" text-anchor="middle" font-size="8" fill="var(--text-muted)">Final String</text>
+                <text x="295" y="58" text-anchor="middle" font-size="7" fill="var(--text-dim)" font-style="italic">Completed Prompt</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    This prompt instructs the AI to write prompts.py. Prompts are the primary control mechanisms for our agents. We set up variables inside the string so we can inject the user's resume text.
+  </aside>
+</section>
+
+<!-- Slide 5: Step 3 - models.py (Pydantic Output Validation Schema) -->
+<section data-section="Hands-on 1" id="slide-step3-models-prompt">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 3</div>
+      <h2>Structuring Output Schemas</h2>
+      <p>Using Pydantic to guarantee clean JSON structures instead of unstructured text.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Create `models.py`.
+Define a Pydantic `ResumeReview` schema:
+- `ats_score` (integer)
+- `strengths` (list of strings)
+- `weaknesses` (list of strings)
+- `recommendations` (list of strings)
+Include field descriptions explaining each."</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Type Enforcement</strong>: Guarantees that LLM outputs follow strict Python primitives, avoiding unparseable text returns.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>API Parameter Guide</strong>: The description strings are compiled by the IDE/LangChain wrapper and fed directly as guidance instructions to the API endpoint.
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">Structured Output Schema Validation</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- Raw String -->
+                <rect x="5" y="30" width="85" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="47" y="48" text-anchor="middle" font-size="8" fill="var(--text-muted)">Unstructured LLM</text>
+                <text x="47" y="58" text-anchor="middle" font-size="7" fill="var(--text-dim)">"Here's my review..."</text>
+                
+                <!-- Path to Schema -->
+                <path d="M90 50 H120 M115 47 L120 50 L115 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- Pydantic Parser Filter -->
+                <polygon points="120,50 140,15 200,15 220,50 200,85 140,85" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+                <text x="170" y="46" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">Pydantic</text>
+                <text x="170" y="56" text-anchor="middle" font-size="7" fill="var(--text-muted)">ResumeReview</text>
+                <text x="170" y="66" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-style="italic">Schema Gate</text>
+                
+                <!-- Path to Output -->
+                <path d="M220 50 H250 M245 47 L250 50 L245 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- Typed Object -->
+                <rect x="250" y="20" width="85" height="60" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="292" y="35" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="600">Structured JSON</text>
+                <text x="258" y="48" font-size="6.5" fill="var(--text-dim)">{</text>
+                <text x="264" y="58" font-size="6.5" fill="var(--secondary)">"ats_score": 85,</text>
+                <text x="264" y="68" font-size="6.5" fill="var(--secondary)">"strengths": [...]</text>
+                <text x="258" y="76" font-size="6.5" fill="var(--text-dim)">}</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    This prompt generates models.py. Explain that structuring outputs is critical. Instead of regex or text split hacks, we bind a Pydantic model so the LLM responds in perfect JSON format.
+  </aside>
+</section>
+
+<!-- Slide 6: Step 4 - nodes.py (Structured LLM Invoker Function) -->
+<section data-section="Hands-on 1" id="slide-step4-nodes-prompt">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 4</div>
+      <h2>Building the Executing Node</h2>
+      <p>Creating the function that loads config, formats prompts, and calls our LLM.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.82rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Create `nodes.py`.
+Write a function `review_resume(state: ResumeState)`:
+1. Load environment variables.
+2. Initialize `ChatOpenAI` reading from `OPENAI_MODEL_NAME` and `OPENAI_API_BASE`.
+3. Bind to `ResumeReview` using structured outputs.
+4. Format `RECRUITER_PROMPT` with state['resume'], invoke LLM, and return updates."</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Node Execution</strong>: Defines the single processing block. LangGraph functions accept the current state dict and return only modifications.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Multi-Provider Routing</strong>: Reading endpoints and models dynamically from env variables lets you switch from OpenAI key to local models in seconds.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Structured Invocation</strong>: Binds the Pydantic schema model to ChatOpenAI so raw string responses are validated and cast to keys.
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">review_resume Node Invocation Loop</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- State Input -->
+                <rect x="5" y="30" width="80" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="45" y="48" text-anchor="middle" font-size="8" fill="var(--text-muted)">State Input</text>
+                <text x="45" y="58" text-anchor="middle" font-size="7" fill="var(--text-dim)">state['resume']</text>
+                
+                <!-- Path to function -->
+                <path d="M85 50 H115 M110 47 L115 50 L110 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- Node function block -->
+                <rect x="115" y="15" width="110" height="70" rx="6" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+                <text x="170" y="30" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">review_resume()</text>
+                <rect x="123" y="38" width="94" height="38" rx="2" fill="rgba(255,255,255,0.03)" stroke="var(--card-border)" stroke-width="0.5" />
+                <text x="170" y="48" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">Loads API Env</text>
+                <text x="170" y="58" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-weight="bold">with_structured_output</text>
+                <text x="170" y="68" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">Invokes LLM</text>
+                
+                <!-- Path to State return -->
+                <path d="M225 50 H255 M250 47 L255 50 L250 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- Returned Updates -->
+                <rect x="255" y="30" width="80" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="295" y="48" text-anchor="middle" font-size="8" fill="var(--text-muted)">State Updates</text>
+                <text x="295" y="58" text-anchor="middle" font-size="7" fill="var(--primary)" font-weight="700">dict results</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Copy this prompt to generate nodes.py. We read the resume string from the state, call OpenAI, parse it through the Pydantic schema, and return the dictionary variables to update the state.
+  </aside>
+</section>
+
+<!-- Slide 7: Step 5 - graph.py (LangGraph StateMachine Compiler) -->
+<section data-section="Hands-on 1" id="slide-step5-graph-prompt">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 5</div>
+      <h2>Compiling the Workflow Graph</h2>
+      <p>Setting up nodes and edges to build a compiled executable state machine.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Create `graph.py` to build the graph:
+1. Import `StateGraph`, `START`, and `END`.
+2. Initialize `StateGraph` with `ResumeState`.
+3. Add a node 'reviewer' pointing to `review_resume`.
+4. Connect `START` -> 'reviewer' -> `END`.
+5. Compile the graph into `app`."</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Graph Topology Map</strong>: Defines how execution paths map across functions.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>State compiler</strong>: Connects the workflow nodes to START and END terminals.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Compilation validation</strong>: Validates loops, endpoints, and exposes the executable `.invoke()` runtime interface.
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">Compiled StateGraph Topology</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- START -->
+                <rect x="15" y="32" width="65" height="35" rx="17.5" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="47" y="53" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">START</text>
+                
+                <!-- Edge 1 -->
+                <path d="M80 50 H120 M115 47 L120 50 L115 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- reviewer node -->
+                <rect x="120" y="25" width="100" height="50" rx="6" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+                <text x="170" y="47" text-anchor="middle" font-size="8.5" fill="#FFFFFF" font-weight="700">"reviewer"</text>
+                <text x="170" y="58" text-anchor="middle" font-size="7" fill="var(--text-muted)">review_resume</text>
+                <text x="170" y="68" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">(Node Function)</text>
+                
+                <!-- Edge 2 -->
+                <path d="M220 50 H260 M255 47 L260 50 L255 53 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                
+                <!-- END -->
+                <rect x="260" y="32" width="65" height="35" rx="17.5" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="292" y="53" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">END</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    This prompt generates graph.py. We link the node reviewer function between START and END using edges. Compiling checks that the graph topology is correct and valid.
+  </aside>
+</section>
+
+<!-- Slide 8: Step 6 - app.py (Streamlit UI App Dashboard) -->
+<section data-section="Hands-on 1" id="slide-step6-app-prompt">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 6</div>
+      <h2>Streamlit Interface</h2>
+      <p>Building the front-end dashboard to gather resume text and execute the graph.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.82rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.4rem !important; font-family: monospace; white-space: pre-wrap;">"Create a Streamlit `app.py`:
+1. Wide page layout titled 'Stateless Resume Reviewer'.
+2. Textarea for resume pasting & a 'Review' button.
+3. On click, start `st.spinner` and call `app.invoke({'resume': input})`.
+4. Display ATS Score, Strengths, Weaknesses, and Recommendations in lists/columns."</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Streamlit Dashboard</strong>: Generates a reactive local web interface to interact with the LLM graph model.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Graph Execution Trigger</strong>: Binds page button events to launch `app.invoke()`, passing the state inputs.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>UI Output Column Display</strong>: Reads values from the returned dictionary to render them beautifully in column sections.
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">Streamlit & LangGraph Loop</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- Streamlit Textarea -->
+                <rect x="5" y="15" width="90" height="70" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="50" y="28" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="600">Streamlit UI</text>
+                <rect x="12" y="36" width="76" height="24" rx="2" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="0.5" />
+                <text x="16" y="46" font-size="6" fill="var(--text-dim)">Paste resume text...</text>
+                <rect x="12" y="66" width="76" height="12" rx="2" fill="rgba(79,70,229,0.2)" stroke="var(--primary)" stroke-width="0.5" />
+                <text x="50" y="74" text-anchor="middle" font-size="6" fill="#FFFFFF" font-weight="bold">Review Button</text>
+                
+                <!-- Path invoke -->
+                <path d="M100 35 H130 M125 32 L130 35 L125 38 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                <text x="115" y="30" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">app.invoke()</text>
+                
+                <!-- compiled graph execution -->
+                <rect x="135" y="15" width="90" height="70" rx="6" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+                <text x="180" y="30" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">LangGraph App</text>
+                <circle cx="180" cy="54" r="12" fill="rgba(255,255,255,0.03)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="180" y="57" text-anchor="middle" font-size="8.5" fill="var(--secondary)" font-weight="bold">Node</text>
+                
+                <!-- Path return -->
+                <path d="M230 65 H200 M205 68 L200 65 L205 62 Z" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+                <text x="115" y="60" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">returns state</text>
+                
+                <!-- display results -->
+                <rect x="235" y="15" width="100" height="70" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="285" y="28" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="600">Results Render</text>
+                <text x="242" y="44" font-size="6.5" fill="var(--secondary)">■ ATS Score: 85</text>
+                <text x="242" y="56" font-size="6.5" fill="var(--text-muted)">■ Strengths (list)</text>
+                <text x="242" y="68" font-size="6.5" fill="var(--text-muted)">■ Recommendations</text>
+                
+                <!-- Loop back link -->
+                <path d="M235 50 H95" stroke="var(--card-border)" stroke-width="1" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    This prompt generates app.py. When a user pastes a resume and clicks "Review", app.invoke is called, running our nodes in sequence. Now, run streamlit run app.py in your terminal and try it!
+  </aside>
+</section>
+
+<!-- Slide 9: Step 8 - Multi-Node Pipeline Expansion -->
+<section data-section="Hands-on 1" id="slide-multinode-prompt">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 8</div>
+      <h2>Improving the Agent (Multi-Node Pipeline)</h2>
+      <p>Instruct the AI to decompose the single reviewer node into a multi-node pipeline.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Vibe Coding Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.4rem !important; font-family: monospace; white-space: pre-wrap;">"Refactor `nodes.py` & `graph.py` into 4 sequential steps:
+1. `extract_fields`: parse input resume.
+2. `analyze_skills`: identify skill gaps.
+3. `calculate_ats`: score the resume.
+4. `generate_recommendations`: list action steps.
+Update `StateGraph` to chain them sequentially from `START` to `END`."</div>
+        </div>
+      </div>
+
+      <!-- Right: System Logic -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Prompt Understanding</h4>
+            <ul style="font-size: 0.82rem !important; line-height: 1.4 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Modular Refactoring</strong>: Decomposes a single complex task into 4 specialized nodes, ensuring testing isolation and higher quality outputs.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Chained Pipeline Routing</strong>: Instructs the graph compiler to execute nodes sequentially, passing and updating the State context at each transition.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong>Stateless Data Consistency</strong>: Demonstrates that even with a multi-step graph pipeline, no variables persist in DB/cookies between different runs.
+              </li>
+            </ul>
+          </div>
+          <div style="margin-top: 1.25rem; background: rgba(255,255,255,0.01); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--card-border);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 0.5rem; font-size: 0.75rem;">Sequential 4-Node State Pipeline</small>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 100px;">
+              <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 100px; width: 100%;">
+                <!-- START -->
+                <rect x="5" y="38" width="40" height="24" rx="12" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1" />
+                <text x="25" y="52" text-anchor="middle" font-size="7" fill="#FFFFFF" font-weight="700">START</text>
+                
+                <!-- Arrow -->
+                <path d="M45 50 H55 M52 48 L55 50 L52 52 Z" stroke="var(--primary)" stroke-width="1" fill="var(--primary)" />
+                
+                <!-- extract_fields -->
+                <rect x="55" y="25" width="56" height="50" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="83" y="38" text-anchor="middle" font-size="7.5" fill="#FFFFFF" font-weight="700">extract</text>
+                <text x="83" y="48" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-weight="600">+ resume</text>
+                <text x="83" y="58" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">parsed text</text>
+                <text x="83" y="68" text-anchor="middle" font-size="5" fill="var(--text-dim)">(Node 1)</text>
+                
+                <!-- Arrow -->
+                <path d="M111 50 H121 M118 48 L121 50 L118 52 Z" stroke="var(--primary)" stroke-width="1" fill="var(--primary)" />
+                
+                <!-- analyze_skills -->
+                <rect x="121" y="25" width="56" height="50" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="149" y="38" text-anchor="middle" font-size="7.5" fill="#FFFFFF" font-weight="700">skills</text>
+                <text x="149" y="48" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-weight="600">+ strengths</text>
+                <text x="149" y="58" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-weight="600">+ gaps</text>
+                <text x="149" y="68" text-anchor="middle" font-size="5" fill="var(--text-dim)">(Node 2)</text>
+                
+                <!-- Arrow -->
+                <path d="M177 50 H187 M184 48 L187 50 L184 52 Z" stroke="var(--primary)" stroke-width="1" fill="var(--primary)" />
+                
+                <!-- calculate_ats -->
+                <rect x="187" y="25" width="56" height="50" rx="4" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1" />
+                <text x="215" y="38" text-anchor="middle" font-size="7.5" fill="#FFFFFF" font-weight="700">ats_score</text>
+                <text x="215" y="48" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-weight="600">+ score</text>
+                <text x="215" y="58" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">rating rules</text>
+                <text x="215" y="68" text-anchor="middle" font-size="5" fill="var(--text-dim)">(Node 3)</text>
+                
+                <!-- Arrow -->
+                <path d="M243 50 H253 M250 48 L253 50 L250 52 Z" stroke="var(--primary)" stroke-width="1" fill="var(--primary)" />
+                
+                <!-- generate_recommendations -->
+                <rect x="253" y="25" width="56" height="50" rx="4" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1" style="filter: drop-shadow(0 0 4px var(--secondary-glow));" />
+                <text x="281" y="38" text-anchor="middle" font-size="7.5" fill="#FFFFFF" font-weight="700">recs</text>
+                <text x="281" y="48" text-anchor="middle" font-size="6.5" fill="var(--secondary)" font-weight="600">+ actions</text>
+                <text x="281" y="58" text-anchor="middle" font-size="6.5" fill="var(--text-dim)">final plan</text>
+                <text x="281" y="68" text-anchor="middle" font-size="5" fill="var(--text-dim)">(Node 4)</text>
+                
+                <!-- Arrow -->
+                <path d="M309 50 H319 M316 48 L319 50 L316 52 Z" stroke="var(--primary)" stroke-width="1" fill="var(--primary)" />
+                
+                <!-- END -->
+                <rect x="319" y="38" width="16" height="24" rx="8" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1" />
+                <text x="327" y="52" text-anchor="middle" font-size="7" fill="#FFFFFF" font-weight="700">E</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    By splitting tasks into individual nodes, we enforce clean code separation of concerns. But make sure students know that this remains stateless, since no persistent databases or cookies are added yet.
+  </aside>
+</section>
+
+<!-- Slide 10: Step 9 & 10 - Architecture and Stateless Discussion -->
+<section data-section="Hands-on 1" id="slide-stateless-discussion">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 9 & 10</div>
+      <h2>System Architecture Diagram & Discussion</h2>
+    </div>
+
+    <!-- Split Pane -->
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Diagram -->
+      <div class="split-left-pane" style="justify-content: center; align-items: center;">
+        <div class="presentation-card glass-panel" style="justify-content: center; align-items: center; width: 100%;">
+          <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 250px; width: 100%;">
+            <!-- Paths -->
+            <path d="M150 25 V50" stroke="var(--primary)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M150 70 V95" stroke="var(--primary)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M150 115 V140" stroke="var(--primary)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M150 160 V185" stroke="var(--secondary)" stroke-width="1.5" class="svg-animate-path" />
+
+            <!-- User -->
+            <circle cx="150" cy="15" r="10" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="1.5" />
+            <text x="150" y="18" text-anchor="middle" font-size="7" fill="var(--text-muted)">User</text>
+
+            <!-- Streamlit -->
+            <rect x="100" y="50" width="100" height="20" rx="4" fill="var(--bg-color)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="150" y="62" text-anchor="middle" font-size="8" fill="var(--text-primary)">Streamlit UI</text>
+
+            <!-- LangGraph -->
+            <rect x="100" y="95" width="100" height="20" rx="4" fill="var(--bg-color)" stroke="var(--secondary)" stroke-width="1.5" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+            <text x="150" y="107" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">LangGraph App</text>
+
+            <!-- Review Node -->
+            <rect x="110" y="140" width="80" height="20" rx="4" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="1.5" />
+            <text x="150" y="152" text-anchor="middle" font-size="8" fill="var(--text-primary)">Review Node</text>
+
+            <!-- LLM -->
+            <circle cx="150" cy="190" r="10" fill="var(--bg-color)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="150" y="193" text-anchor="middle" font-size="7" fill="var(--secondary)">LLM</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Discussion Questions -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary); justify-content: space-between;">
+          <div>
+            <h4 style="color:#FFFFFF; margin-bottom: 0.8rem !important;">Discussion Points:</h4>
+            <ul style="font-size: 0.85rem !important; line-height: 1.5 !important; color: var(--text-muted); list-style-type: none; padding-left: 0; margin: 0;">
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.8rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong style="color: #FFFFFF;">"What happens if I close the application?"</strong><br>
+                Everything disappears. No database is connected. No cookies are saved.
+              </li>
+              <li style="position: relative; padding-left: 1.2rem; margin-bottom: 0.8rem;">
+                <span style="position: absolute; left: 0; color: var(--secondary);">•</span>
+                <strong style="color: #FFFFFF;">"What if the same user returns tomorrow? Can we remember their previous resume or goals?"</strong><br>
+                No, because the temporary state is destroyed.
+              </li>
+            </ul>
+          </div>
+          <div style="background: rgba(255, 255, 255, 0.02); padding: 0.6rem; border-radius: 6px; border: 1px solid var(--card-border);">
+            <strong style="color:var(--secondary); font-size:0.85rem;">The Transition:</strong>
+            <p style="font-size:0.75rem !important; margin:0 !important; color:var(--text-muted);">We don't need a better prompt or model. We need a different architecture: <strong>Stateful Applications</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Analyze this architecture. User inputs feed Streamlit, which invokes LangGraph. The nodes process and call the LLM, returning structured values to Streamlit before the state is deleted. This provides the perfect transition to Stateful Agents.
+  </aside>
+</section>

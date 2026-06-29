@@ -1,0 +1,801 @@
+<!-- PART 1: INTRODUCTION TO AGENTIC AI (20 Minutes) -->
+
+<!-- Slide 1: Title Slide (Hero Layout) -->
+<section data-section="Introduction" id="slide-workshop-title">
+  <div class="slide-content-wrapper" style="justify-content: center; position: relative;">
+    <div class="split-layout animated-element scaleIn" style="align-items: center;">
+      <!-- Left Side: Workshop branding and titles -->
+      <div class="split-left-pane" style="justify-content: center;">
+        <div class="slide-subtitle animated-element fadeInUp" style="font-size: 1.2rem; color: var(--secondary); margin-bottom: 0.5rem; text-align: left;">Hands-on Workshop</div>
+        <h1 class="animated-element fadeInUp delay-1" style="font-size: 3.2rem !important; line-height: 1.15 !important; margin-bottom: 0.8rem !important; text-align: left; background: linear-gradient(135deg, #FFFFFF 40%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+          From Stateless to<br>Stateful Intelligent Systems
+        </h1>
+        <h3 class="animated-element fadeInUp delay-2" style="font-size: 1.8rem !important; color: #FFFFFF !important; font-weight: 500 !important; margin-bottom: 1.5rem !important; opacity: 0.9; text-align: left;">
+          Design and Build AI Agents
+        </h3>
+        <p class="animated-element fadeInUp delay-3" style="font-size: 1.05rem !important; max-width: 520px; color: var(--text-muted) !important; line-height: 1.6 !important; margin-bottom: 2rem !important; text-align: left;">
+          A hands-on engineering guide into building production-grade multi-agent platforms, stateless chains, and stateful memory loops.
+        </p>
+        <!-- Tech Stack Badges -->
+        <div class="animated-element fadeInUp delay-4" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <span style="background: rgba(79, 70, 229, 0.1); border: 1px solid var(--primary); color: #FFFFFF; font-weight: 600; font-family: var(--font-heading); padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">
+            Agentic AI
+          </span>
+          <span style="background: rgba(6, 182, 212, 0.1); border: 1px solid var(--secondary); color: #FFFFFF; font-weight: 600; font-family: var(--font-heading); padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">
+            LangGraph
+          </span>
+          <span style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--highlight); color: #FFFFFF; font-weight: 600; font-family: var(--font-heading); padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">
+            Stateful Systems
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Side: Instructor Profile Card -->
+      <div class="split-right-pane" style="justify-content: center; align-items: center;">
+        <div class="presentation-card glass-panel highlighted animated-element scaleIn delay-2" style="border-color: rgba(6, 182, 212, 0.2); width: 100%; max-width: 440px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 380px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);">
+          <div>
+            <!-- Profile Header Row with custom animated avatar ring and Name -->
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 1.5rem;">
+              <!-- Glowing avatar container -->
+              <div style="position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <!-- Spinning dotted outer ring -->
+                <div class="spin-slow" style="position: absolute; width: 100%; height: 100%; border: 2px dashed var(--secondary); border-radius: 50%; opacity: 0.8;"></div>
+                <!-- Inner solid colored initial block -->
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; color: #FFFFFF; box-shadow: 0 0 15px var(--secondary-glow);">
+                  NM
+                </div>
+              </div>
+              <div style="text-align: left;">
+                <div style="color: var(--secondary); font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px;">Workshop Instructor</div>
+                <h3 style="font-size: 1.65rem !important; margin: 0 !important; color: #FFFFFF; font-weight: 700 !important; line-height: 1.2 !important; text-align: left;">Naman Mukund</h3>
+              </div>
+            </div>
+
+            <!-- Credentials / Current Roles -->
+            <div style="background: rgba(255, 255, 255, 0.02); border-left: 3px solid var(--secondary); padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem; text-align: left;">
+              <p style="font-size: 0.9rem !important; line-height: 1.45 !important; font-family: var(--font-heading); color: #FFFFFF; font-weight: 500; margin: 0 !important;">
+                AI Engineering Leader at Network18 | IIT Delhi Alumnus | Former Co-founder & CTO, Tekie
+              </p>
+            </div>
+
+            <!-- Detailed Summary Bio -->
+            <p style="font-size: 0.85rem !important; line-height: 1.55 !important; color: var(--text-muted) !important; margin-bottom: 1.5rem !important; text-align: left;">
+              11+ years of experience building enterprise AI platforms, specializing in Agentic AI, LLMs, LangGraph, Multi-Agent Systems, and Production AI Engineering.
+            </p>
+          </div>
+
+          <!-- Interactive LinkedIn button -->
+          <div style="margin-top: auto; text-align: left;">
+            <a href="https://www.linkedin.com/in/naman-mukund-2a389553/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--secondary); color: #FFFFFF; font-family: var(--font-heading); font-weight: 600; padding: 0.6rem 1.2rem; border-radius: 30px; text-decoration: none; font-size: 0.85rem; transition: all var(--transition-fast);" onmouseover="this.style.background='var(--secondary)'; this.style.color='#0B1020'; this.style.boxShadow='0 0 15px var(--secondary-glow)';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='#FFFFFF'; this.style.boxShadow='none';">
+              <!-- LinkedIn SVG Icon -->
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              Connect on LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    Welcome to the Hands-on Workshop: Design and Build AI Agents. Today we'll go from Stateless to Stateful Intelligent Systems.
+    Our instructor for this session is Naman Mukund, AI Engineering Leader at Network18, IIT Delhi Alumnus, and former Co-founder & CTO of Tekie.
+    With over 11 years of experience building enterprise AI platforms, Naman specializes in Agentic AI, LLMs, LangGraph, Multi-Agent Systems, and Production AI Engineering.
+    Let's get started.
+  </aside>
+</section>
+
+<!-- Slide 1: Title Slide (Hero Layout) -->
+<section data-section="Introduction" id="slide-intro">
+  <div class="slide-content-wrapper" style="justify-content: center; text-align: center; position: relative;">
+    <div class="animated-element fadeInUp">
+      <div class="slide-subtitle" style="font-size: 1.4rem;">Workshop Module 1</div>
+      <h1 style="font-size: 4.5rem !important; margin-bottom: 0.2em !important;">Agentic AI</h1>
+      <h3 style="font-size: 2.2rem !important; color: #FFFFFF; font-weight: 500 !important; margin-bottom: 1.5em !important; background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-fill-color: transparent;">
+        From AI That Answers Questions to AI That Gets Things Done
+      </h3>
+      <p style="font-size: 1.4rem !important; max-width: 800px; margin: 0 auto 2.5rem auto !important; color: var(--text-muted);">
+        Understanding the Next Evolution of Artificial Intelligence
+      </p>
+    </div>
+
+    <!-- Centerpiece Graphic -->
+    <div class="animated-element scaleIn delay-2" style="margin: 0 auto; max-width: 500px; width: 100%;">
+      <svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="svg-diagram">
+        <!-- Connecting Lines -->
+        <path d="M70 80h260" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+        <path d="M200 80 L120 40" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 4" class="svg-animate-path" data-duration="1.5s" />
+        <path d="M200 80 L280 40" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 4" class="svg-animate-path" data-duration="1.5s" />
+        <path d="M200 80 L120 120" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" class="svg-animate-path" data-duration="1.5s" />
+        <path d="M200 80 L280 120" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" class="svg-animate-path" data-duration="1.5s" />
+
+        <!-- Nodes -->
+        <g class="svg-interactive-node" id="node-center">
+          <circle cx="200" cy="80" r="28" fill="var(--bg-color)" stroke="var(--secondary)" stroke-width="3" style="filter: drop-shadow(0 0 10px var(--secondary-glow));" />
+          <use href="#icon-robot" x="188" y="68" width="24" height="24" style="color: var(--secondary);" />
+        </g>
+        
+        <g class="svg-interactive-node" id="node-sub1">
+          <circle cx="120" cy="40" r="18" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="2" />
+          <use href="#icon-email" x="111" y="31" width="18" height="18" style="color: var(--text-muted);" />
+        </g>
+
+        <g class="svg-interactive-node" id="node-sub2">
+          <circle cx="280" cy="40" r="18" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="2" />
+          <use href="#icon-calendar" x="271" y="31" width="18" height="18" style="color: var(--text-muted);" />
+        </g>
+
+        <g class="svg-interactive-node" id="node-sub3">
+          <circle cx="120" cy="120" r="18" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="2" />
+          <use href="#icon-database" x="111" y="111" width="18" height="18" style="color: var(--text-muted);" />
+        </g>
+
+        <g class="svg-interactive-node" id="node-sub4">
+          <circle cx="280" cy="120" r="18" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="2" />
+          <use href="#icon-api" x="271" y="111" width="18" height="18" style="color: var(--text-muted);" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Capsule Badge -->
+    <div class="animated-element fadeInUp delay-4" style="margin-top: 2rem;">
+      <span style="background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); color: #FFFFFF; font-weight: 600; font-family: var(--font-heading); padding: 0.6rem 1.4rem; border-radius: 30px; font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase; box-shadow: var(--glass-shadow);">
+        From Conversation to Action
+      </span>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    Over the last three years, Artificial Intelligence has become a part of our daily lives. Whether it's ChatGPT, Gemini, Claude, or Microsoft Copilot, millions of people use AI to write emails, summarize documents, generate code, create presentations, and answer questions.
+    But today, AI is entering a completely new phase.
+    Instead of simply answering questions, AI is beginning to perform tasks, make decisions, collaborate with software, and complete work on behalf of users.
+    This new paradigm is called Agentic AI.
+    Today's session is about understanding what Agentic AI is, how it works, and why many experts believe it represents the next major leap in Artificial Intelligence.
+  </aside>
+</section>
+
+<!-- Slide 2: AI Has Evolved Over Time (Timeline Layout) -->
+<section data-section="Introduction" id="slide-timeline">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">History & Evolution</div>
+      <h2>AI Has Evolved Over Time</h2>
+      <p>Every major technological revolution has changed how humans interact with computers.</p>
+    </div>
+
+    <!-- Timeline Component -->
+    <div class="timeline-container animated-element scaleIn delay-2">
+      <div class="timeline-line"></div>
+      <div class="timeline-progress-line"></div>
+
+      <div class="timeline-steps">
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1995</div>
+          <div class="timeline-tech">Internet</div>
+          <div class="timeline-description">Access Information</div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2000</div>
+          <div class="timeline-tech">Search Engines</div>
+          <div class="timeline-description">Find Information</div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2010</div>
+          <div class="timeline-tech">Smartphones</div>
+          <div class="timeline-description">Access Anywhere</div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2020</div>
+          <div class="timeline-tech">Generative AI</div>
+          <div class="timeline-description">Generate Content</div>
+        </div>
+
+        <div class="timeline-step" style="width: 22%;">
+          <div class="timeline-dot" style="border-color: var(--secondary);"></div>
+          <div class="timeline-year" style="color: var(--secondary);">Today</div>
+          <div class="timeline-tech" style="color: #FFFFFF; font-weight: 700;">Agentic AI</div>
+          <div class="timeline-description" style="color: #FFFFFF; opacity: 1;">Complete Tasks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    Every major technological revolution has changed how humans interact with computers.
+    Internet -> Access information
+    Search -> Find information
+    Smartphones -> Access anywhere
+    Generative AI -> Create content
+    Agentic AI -> Complete tasks
+  </aside>
+</section>
+
+<!-- Slide 3: Comparison Matrix (3-Column Dashboard Layout) -->
+<section data-section="Introduction" id="slide-comparison">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Technology Paradigm</div>
+      <h2>Search Engine vs Generative AI vs Agentic AI</h2>
+    </div>
+
+    <!-- 3-Column Dashboard Grid -->
+    <div class="dashboard-grid animated-element scaleIn delay-2">
+      <!-- Search Engine -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper">
+            <svg width="22" height="22"><use href="#icon-search"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Search Engine</div>
+            <div class="card-subtitle">Information Retrieve</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Finds information</li>
+            <li>Returns static web pages</li>
+            <li class="danger">User performs the work</li>
+            <li class="danger">Static interaction</li>
+          </ul>
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--card-border);">
+            <small style="color: var(--text-dim); text-transform: uppercase; font-weight: 600;">Example</small>
+            <p style="font-size: 0.9rem !important; margin: 0.3rem 0 0 0 !important;">Search: "Best Hotels in Goa"<br><span style="color: var(--text-dim)">Returns lists & reviews; user compares manually.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generative AI -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--primary);">
+            <svg width="22" height="22"><use href="#icon-ai"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Generative AI</div>
+            <div class="card-subtitle">Content Generator</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Generates answers</li>
+            <li>Understands natural language</li>
+            <li class="danger">User still performs the work</li>
+            <li>Conversational interaction</li>
+          </ul>
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--card-border);">
+            <small style="color: var(--text-dim); text-transform: uppercase; font-weight: 600;">Example</small>
+            <p style="font-size: 0.9rem !important; margin: 0.3rem 0 0 0 !important;">Prompt: "Suggest good hotels in Goa"<br><span style="color: var(--text-dim)">Generates text options; user still books.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agentic AI -->
+      <div class="presentation-card glass-panel highlighted">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="background: rgba(6,182,212,0.1); border-color: var(--secondary);">
+            <svg width="22" height="22"><use href="#icon-robot"/></svg>
+          </div>
+          <div>
+            <div class="card-title" style="color: var(--secondary);">Agentic AI</div>
+            <div class="card-subtitle" style="color: #FFFFFF;">Workflow Executor</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Completes tasks</li>
+            <li>Plans, reasons and acts</li>
+            <li style="color: #FFFFFF; font-weight: 600;">AI performs much of the work</li>
+            <li style="color: #FFFFFF; font-weight: 600;">Goal-oriented interaction</li>
+          </ul>
+          <div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid rgba(6,182,212,0.2);">
+            <small style="color: var(--secondary); text-transform: uppercase; font-weight: 600;">Example Goal</small>
+            <p style="font-size: 0.85rem !important; margin: 0.3rem 0 0 0 !important; color: #FFFFFF;">"Plan Goa trip within ₹25,000."<br>
+              <span style="color: var(--text-muted); font-size: 0.8rem;">
+                ✔ Finds flights & checks weather<br>
+                ✔ Computes itinerary & books (with approval)
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capsule Summary Footer -->
+    <div class="animated-element fadeInUp delay-4" style="display: flex; justify-content: center; margin-top: 1.5rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; gap: 2rem;">
+      <span style="color: var(--text-dim);">Information <span style="color: #FFFFFF; margin-left: 0.5rem;">→</span></span>
+      <span style="color: var(--primary);">Intelligence <span style="color: #FFFFFF; margin-left: 0.5rem;">→</span></span>
+      <span style="color: var(--secondary);">Action</span>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    The difference is simple.
+    Search gives information.
+    Generative AI gives answers.
+    Agentic AI achieves goals.
+  </aside>
+</section>
+
+<!-- Slide 3b: Example in Action (Trip Planning Scenario) -->
+<section data-section="Introduction" id="slide-example-action">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Paradigm in Action</div>
+      <h2>Goal Execution: Planning a Goa Trip</h2>
+      <p>How does a simple travel request differ across the three paradigms?</p>
+    </div>
+
+    <div class="dashboard-grid animated-element scaleIn delay-2">
+      <!-- Search Engine card -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row" style="margin-bottom: 1rem;">
+          <span style="font-size: 0.8rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; color: var(--text-muted)">Search Engine</span>
+        </div>
+        <div class="card-body">
+          <small style="color: var(--text-dim); text-transform: uppercase; font-weight: 600;">Search query</small>
+          <p style="font-size: 1rem !important; margin: 0.2rem 0 1rem 0 !important; color: #FFFFFF; font-style: italic;">"Best Hotels in Goa"</p>
+          
+          <ul style="gap: 0.5rem; font-size: 0.85rem;">
+            <li class="danger">User compares reviews manually</li>
+            <li class="danger">User visits 5+ hotel websites</li>
+            <li class="danger">User manually checks flight pricing</li>
+            <li class="danger">User manually monitors weather forecast</li>
+            <li class="danger">User manages budget in Excel sheet</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Generative AI card -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row" style="margin-bottom: 1rem;">
+          <span style="font-size: 0.8rem; background: rgba(79, 70, 229, 0.1); border: 1px solid var(--primary); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; color: var(--primary)">Generative AI</span>
+        </div>
+        <div class="card-body">
+          <small style="color: var(--text-dim); text-transform: uppercase; font-weight: 600;">Conversational Prompt</small>
+          <p style="font-size: 1rem !important; margin: 0.2rem 0 1rem 0 !important; color: #FFFFFF; font-style: italic;">"Suggest hotels in Goa for a family vacation..."</p>
+          
+          <ul style="gap: 0.5rem; font-size: 0.85rem;">
+            <li>Generates list of recommended areas</li>
+            <li>Suggests sightseeing itineraries</li>
+            <li>Gives helpful budget estimates</li>
+            <li class="danger">User still checks real-time flight costs</li>
+            <li class="danger">User must book reservations manually</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Agentic AI card -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary);">
+        <div class="card-header-row" style="margin-bottom: 1rem;">
+          <span style="font-size: 0.8rem; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--secondary); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; color: var(--secondary)">Agentic AI (Goal-Oriented)</span>
+        </div>
+        <div class="card-body">
+          <small style="color: var(--secondary); text-transform: uppercase; font-weight: 600;">High-Level Objective</small>
+          <p style="font-size: 1rem !important; margin: 0.2rem 0 1rem 0 !important; color: #FFFFFF; font-weight: 700;">"Plan Goa trip next weekend within ₹25,000."</p>
+          
+          <!-- Animated check list -->
+          <ul style="gap: 0.4rem; font-size: 0.85rem;">
+            <li class="fragment" style="color: #FFFFFF;">✔ Finds & filters optimal flights (API)</li>
+            <li class="fragment" style="color: #FFFFFF;">✔ Compares hotel vacancies and deals</li>
+            <li class="fragment" style="color: #FFFFFF;">✔ Checks Goa weekend weather conditions</li>
+            <li class="fragment" style="color: #FFFFFF;">✔ Crafts custom 3-day travel itinerary</li>
+            <li class="fragment" style="color: #FFFFFF;">✔ Allocates total expenses under ₹25,000</li>
+            <li class="fragment" style="color: #FFFFFF;">✔ Holds booking reservations (Awaits approval)</li>
+            <li class="fragment" style="color: #FFFFFF;">✔ Sends itinerary & PDF confirmation email</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    In this comparison, notice the difference in action.
+    A Search Engine returns lists, requiring the user to do the work.
+    Generative AI creates answers, but the user still coordinates systems and makes bookings.
+    Agentic AI executes the goal autonomously. It queries flight APIs, checks hotel availability, compiles a weather forecast, calculates budgets, and queues reservations, needing only final user approval.
+  </aside>
+</section>
+
+<!-- Slide 4: Staircase Levels of Autonomy -->
+<section data-section="Introduction" id="slide-staircase">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Autonomy Levels</div>
+      <h2>The Evolution of AI</h2>
+      <p>As AI has evolved, the level of autonomy has steadily increased, reducing manual work.</p>
+    </div>
+
+    <!-- Staircase Component -->
+    <div class="staircase-container animated-element scaleIn delay-2">
+      <div class="staircase-steps">
+        <!-- Step 1: Search -->
+        <div class="staircase-step">
+          <!-- Popover Bubble -->
+          <div class="step-info-bubble">
+            <h4>Search Engine</h4>
+            <p>"I'll show you where the answer is."</p>
+          </div>
+          <div class="staircase-block">
+            <svg width="24" height="24" style="color: var(--text-dim); margin-bottom: 0.8rem;"><use href="#icon-search"/></svg>
+            <div class="step-number">01</div>
+            <div class="step-label">Search</div>
+          </div>
+        </div>
+
+        <!-- Step 2: Chatbot -->
+        <div class="staircase-step">
+          <div class="step-info-bubble">
+            <h4>Chatbot</h4>
+            <p>"I'll answer your question."</p>
+          </div>
+          <div class="staircase-block">
+            <svg width="24" height="24" style="color: var(--primary); margin-bottom: 0.8rem;"><use href="#icon-ai"/></svg>
+            <div class="step-number">02</div>
+            <div class="step-label">Chatbot</div>
+          </div>
+        </div>
+
+        <!-- Step 3: AI Assistant -->
+        <div class="staircase-step">
+          <div class="step-info-bubble">
+            <h4>AI Assistant</h4>
+            <p>"I'll help you complete the task."</p>
+          </div>
+          <div class="staircase-block">
+            <svg width="24" height="24" style="color: var(--primary); margin-bottom: 0.8rem;"><use href="#icon-planning"/></svg>
+            <div class="step-number">03</div>
+            <div class="step-label">Assistant</div>
+          </div>
+        </div>
+
+        <!-- Step 4: AI Agent -->
+        <div class="staircase-step">
+          <div class="step-info-bubble" style="border-color: var(--secondary);">
+            <h4>AI Agent</h4>
+            <p style="color:#FFFFFF;">"I'll perform the task for you."</p>
+          </div>
+          <div class="staircase-block">
+            <svg width="24" height="24" style="color: var(--secondary); margin-bottom: 0.8rem;"><use href="#icon-robot"/></svg>
+            <div class="step-number">04</div>
+            <div class="step-label">AI Agent</div>
+          </div>
+        </div>
+
+        <!-- Step 5: Multi-Agent Systems -->
+        <div class="staircase-step">
+          <div class="step-info-bubble" style="border-color: var(--highlight);">
+            <h4>Multi-Agent Systems</h4>
+            <p style="color:#FFFFFF;">"I'll coordinate multiple specialists to complete an entire project."</p>
+          </div>
+          <div class="staircase-block">
+            <svg width="24" height="24" style="color: var(--highlight); margin-bottom: 0.8rem;"><use href="#icon-decision-tree"/></svg>
+            <div class="step-number">05</div>
+            <div class="step-label">Multi-Agent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    As AI has evolved, the level of autonomy has steadily increased.
+    Each stage reduces the amount of manual work required from the user.
+    The future of AI is not simply answering questions—it is accomplishing objectives.
+  </aside>
+</section>
+
+<!-- Slide 5: Why Isn't ChatGPT Enough? (Split Workspace) -->
+<section data-section="Introduction" id="slide-limitations">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Real-World Execution</div>
+      <h2>Why Isn't ChatGPT Enough?</h2>
+    </div>
+
+    <!-- Split-screen Layout -->
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Pane: What ChatGPT is good at -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel" style="border-color: rgba(255,255,255,0.04);">
+          <div class="card-header-row">
+            <div class="card-icon-wrapper" style="color: var(--primary);">
+              <svg width="22" height="22"><use href="#icon-ai"/></svg>
+            </div>
+            <div>
+              <div class="card-title">ChatGPT Capabilities</div>
+              <div class="card-subtitle">Excellent text generation</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul style="gap: 0.6rem;">
+              <li>Writing paragraphs & emails</li>
+              <li>Summarizing complex articles</li>
+              <li>Translating multiple languages</li>
+              <li>Writing & refactoring code</li>
+              <li>Brainstorming creative ideas</li>
+              <li>Explaining difficult concepts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Pane: What real tasks require -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary);">
+          <div class="card-header-row">
+            <div class="card-icon-wrapper" style="color: var(--secondary); background: rgba(6,182,212,0.1);">
+              <svg width="22" height="22"><use href="#icon-workflow"/></svg>
+            </div>
+            <div>
+              <div class="card-title" style="color: var(--secondary);">Real-World Workflows</div>
+              <div class="card-subtitle" style="color:#FFFFFF;">Multi-system integration</div>
+            </div>
+          </div>
+          <div class="card-body" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <p style="font-size: 0.95rem !important; color: #FFFFFF; font-weight: 600; margin-bottom: 0.8rem !important;">For example, planning a family trip requires:</p>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                <div style="background: rgba(255,255,255,0.02); padding: 0.4rem; border-radius: 6px; border:1px solid rgba(255,255,255,0.03);">✈ Book Flights</div>
+                <div style="background: rgba(255,255,255,0.02); padding: 0.4rem; border-radius: 6px; border:1px solid rgba(255,255,255,0.03);">🏨 Reserve Hotels</div>
+                <div style="background: rgba(255,255,255,0.02); padding: 0.4rem; border-radius: 6px; border:1px solid rgba(255,255,255,0.03);">☀ Check Weather</div>
+                <div style="background: rgba(255,255,255,0.02); padding: 0.4rem; border-radius: 6px; border:1px solid rgba(255,255,255,0.03);">📊 Calculate Budget</div>
+              </div>
+            </div>
+
+            <!-- SVG representation of Agentic capabilities -->
+            <div style="background: rgba(6,182,212,0.04); border: 1px dashed rgba(6,182,212,0.3); border-radius: 8px; padding: 0.8rem;">
+              <small style="color: var(--secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.4rem;">Required Agentic Engine</small>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px;">
+                <div style="text-align:center; flex:1;"><div style="color:#FFFFFF; font-weight:bold; font-size:0.9rem;">Planning</div></div>
+                <div style="color:rgba(255,255,255,0.15)">|</div>
+                <div style="text-align:center; flex:1;"><div style="color:#FFFFFF; font-weight:bold; font-size:0.9rem;">Memory</div></div>
+                <div style="color:rgba(255,255,255,0.15)">|</div>
+                <div style="text-align:center; flex:1;"><div style="color:#FFFFFF; font-weight:bold; font-size:0.9rem;">Tool Use</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    Generating text is only one part of solving real problems.
+    Most practical tasks involve multiple decisions, external systems, changing information, and coordination.
+    That is exactly where Agentic AI becomes valuable.
+  </aside>
+</section>
+
+<!-- Slide 6: Human Assistant vs AI Agent Comparison -->
+<section data-section="Introduction" id="slide-assistant">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">The Mental Model</div>
+      <h2>What Makes a Human Assistant Valuable?</h2>
+      <p>We don't judge a human assistant by their trivia knowledge — we judge them by whether they get things done. AI Agents work the same way.</p>
+    </div>
+
+    <!-- 2-Column Grid with mapping -->
+    <div class="dashboard-grid grid-2 animated-element scaleIn delay-2" style="position: relative;">
+      <!-- Human Assistant -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--highlight);">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M18 21v-2a4 4 0 0 0-4-4H10a4 4 0 0 0-4 4v2"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Valuable Human Assistant</div>
+            <div class="card-subtitle">Human Collaboration</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul style="gap: 0.7rem;">
+            <li>Understands overarching goals</li>
+            <li>Remembers your preferences and history</li>
+            <li>Searches files & fetches details</li>
+            <li>Uses office software (email, spreadsheets)</li>
+            <li>Makes context-aware decisions</li>
+            <li>Adapts execution if plans derail</li>
+            <li>Completes tasks independently</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AI Agent -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary);">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--secondary); background: rgba(6,182,212,0.1);">
+            <svg width="22" height="22"><use href="#icon-robot"/></svg>
+          </div>
+          <div>
+            <div class="card-title" style="color: var(--secondary);">Autonomous AI Agent</div>
+            <div class="card-subtitle" style="color: #FFFFFF;">Software Parallel</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul style="gap: 0.7rem;">
+            <li style="color: #FFFFFF;">Understands what you want to achieve</li>
+            <li style="color: #FFFFFF;">Remembers past conversations &amp; context</li>
+            <li style="color: #FFFFFF;">Searches documents &amp; databases for answers</li>
+            <li style="color: #FFFFFF;">Uses APIs &amp; software tools (email, code, etc.)</li>
+            <li style="color: #FFFFFF;">Thinks step-by-step before acting</li>
+            <li style="color: #FFFFFF;">Checks its own work &amp; fixes mistakes</li>
+            <li style="color: #FFFFFF;">Completes tasks on its own, start to finish</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    When we think about an assistant, we rarely judge them by how well they answer questions.
+    We judge them by whether they help us complete work efficiently.
+    AI Agents follow the same principle.
+    Instead of simply generating text, they are designed to achieve outcomes.
+  </aside>
+</section>
+
+<!-- Slide 7: From Questions to Goals (Interactive Flow Diagram) -->
+<section data-section="Introduction" id="slide-workflows">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Workflow Transition</div>
+      <h2>From Questions to Goals</h2>
+    </div>
+
+    <!-- Custom Comparison flow layout -->
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Traditional Prompt Panel -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel">
+          <div class="card-header-row" style="margin-bottom: 1rem;">
+            <span style="font-size:0.8rem; background:rgba(239,68,68,0.1); border: 1px solid var(--danger); padding:0.2rem 0.5rem; border-radius:4px; font-weight:600; color:var(--danger)">Traditional Prompt</span>
+          </div>
+          
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--card-border); padding: 1rem; border-radius:8px; margin-bottom: 1rem;">
+            <small style="color:var(--text-dim); display:block; font-weight:bold; margin-bottom:0.3rem">PROMPT</small>
+            <p style="font-size:0.95rem !important; margin:0 !important; color:#FFFFFF; font-style:italic">"Write an email inviting my team to a meeting."</p>
+          </div>
+
+          <div style="text-align:center; padding: 0.5rem;"><svg width="24" height="24" fill="none" stroke="var(--text-dim)" stroke-width="2" viewBox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg></div>
+
+          <div style="background:rgba(79,70,229,0.05); border:1px solid rgba(79,70,229,0.2); padding: 1rem; border-radius:8px;">
+            <small style="color:var(--primary); display:block; font-weight:bold; margin-bottom:0.3rem">OUTPUT</small>
+            <p style="font-size:0.9rem !important; margin:0 !important; line-height: 1.4 !important; color:var(--text-muted)">An email draft is generated in text format. The user must manually copy, paste, select invitees, check calendar slots, set up link, and click send.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agentic Goal Panel -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary);">
+          <div class="card-header-row" style="margin-bottom: 1rem;">
+            <span style="font-size:0.8rem; background:rgba(16,185,129,0.1); border: 1px solid var(--success); padding:0.2rem 0.5rem; border-radius:4px; font-weight:600; color:var(--success)">Agentic Objective</span>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.02); border:1px solid var(--card-border); padding: 1rem; border-radius:8px; margin-bottom: 1rem;">
+            <small style="color:var(--secondary); display:block; font-weight:bold; margin-bottom:0.3rem">GOAL DESCRIPTION</small>
+            <p style="font-size:0.95rem !important; margin:0 !important; color:#FFFFFF; font-weight:600;">"Schedule a meeting with my team next Tuesday, check availability, create the invite, draft the email, and send after my approval."</p>
+          </div>
+
+          <!-- Vertical Pipeline Visualizer -->
+          <div style="display:flex; flex-direction:column; gap: 6px; padding: 0.2rem 1rem;">
+            <div style="display:flex; align-items:center; gap: 8px; font-size:0.85rem;">
+              <span style="width: 18px; height: 18px; border-radius:50%; background:var(--secondary); color:var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.7rem">1</span>
+              <span style="color:#FFFFFF">Checks calendar schedules (Read APIs)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap: 8px; font-size:0.85rem;">
+              <span style="width: 18px; height: 18px; border-radius:50%; background:var(--secondary); color:var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.7rem">2</span>
+              <span style="color:#FFFFFF">Generates optimized meeting slot</span>
+            </div>
+            <div style="display:flex; align-items:center; gap: 8px; font-size:0.85rem;">
+              <span style="width: 18px; height: 18px; border-radius:50%; background:var(--secondary); color:var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.7rem">3</span>
+              <span style="color:#FFFFFF">Drafts invite & email & awaits confirmation</span>
+            </div>
+            <div style="display:flex; align-items:center; gap: 8px; font-size:0.85rem; opacity:0.6">
+              <span style="width: 18px; height: 18px; border-radius:50%; background:var(--text-dim); color:var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.7rem">4</span>
+              <span style="color:var(--text-muted)">Sends invites automatically on user confirm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    Notice the difference.
+    The first instruction asks for information.
+    The second instruction describes an objective.
+    Agentic AI focuses on objectives rather than individual prompts.
+  </aside>
+</section>
+
+<!-- Slide 8: The Shift from Generative to Agentic (Summary & Transition) -->
+<section data-section="Introduction" id="slide-shift">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Summary Matrix</div>
+      <h2>The Shift from Generative AI to Agentic AI</h2>
+    </div>
+
+    <!-- Alternative Row-Based Dashboard -->
+    <div class="comparison-table-alternative animated-element scaleIn delay-2">
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Generative AI</div>
+          <div class="comparison-col-text">Responds to prompts</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--secondary);">Agentic AI</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Works toward goals</div>
+        </div>
+      </div>
+
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Generative AI</div>
+          <div class="comparison-col-text">Single query / response interaction</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--secondary);">Agentic AI</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Iterative / multi-step planning loops</div>
+        </div>
+      </div>
+
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Generative AI</div>
+          <div class="comparison-col-text">No tool connections or database access</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--secondary);">Agentic AI</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Uses external APIs, software & databases</div>
+        </div>
+      </div>
+
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Generative AI</div>
+          <div class="comparison-col-text">Reactive (waits for prompt)</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--secondary);">Agentic AI</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Proactive (takes step-by-step actions)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Takeaway Banner & Transition Module -->
+    <div class="key-takeaway-banner animated-element fadeInUp delay-4">
+      <div class="takeaway-badge">Key Takeaway</div>
+      <p class="takeaway-text">
+        Generative AI tells you what to do. Agentic AI helps you get it done.
+      </p>
+    </div>
+  </div>
+
+  <!-- Speaker Notes -->
+  <aside class="notes">
+    This shift—from answering questions to achieving outcomes—is why Agentic AI is considered the next evolution of Artificial Intelligence.
+    Everything else in today's session builds upon this fundamental idea.
+    Transition: Now that we understand why Agentic AI exists, the next question becomes: What exactly is an AI Agent, and how does it actually work?
+  </aside>
+</section>

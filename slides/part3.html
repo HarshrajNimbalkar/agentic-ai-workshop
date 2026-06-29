@@ -1,0 +1,920 @@
+<!-- PART 3: UNDERSTANDING STATELESS VS STATEFUL APPLICATIONS (20-25 Minutes) -->
+
+<!-- Slide 1: Title Slide (Understanding Stateless vs Stateful) -->
+<section data-section="Stateless vs Stateful" id="slide-part3-intro">
+  <div class="slide-content-wrapper" style="justify-content: center; text-align: center; position: relative;">
+    <div class="animated-element fadeInUp">
+      <div class="slide-subtitle" style="font-size: 1.4rem;">Workshop Module 3</div>
+      <h1 style="font-size: 4.2rem !important; margin-bottom: 0.2em !important;">Stateless vs Stateful</h1>
+      <h3 style="font-size: 2.2rem !important; color: #FFFFFF; font-weight: 500 !important; margin-bottom: 1.5em !important; background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Understanding Stateless vs Stateful Applications
+      </h3>
+      <p style="font-size: 1.4rem !important; max-width: 800px; margin: 0 auto 2.5rem auto !important; color: var(--text-muted);">
+        Why Memory Changes Everything
+      </p>
+    </div>
+
+    <!-- Memory vs No Memory Visualizer -->
+    <div class="animated-element scaleIn delay-2" style="margin: 0 auto; max-width: 500px; width: 100%;">
+      <svg viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="svg-diagram">
+        <!-- Connecting line -->
+        <line x1="100" y1="75" x2="300" y2="75" stroke="rgba(255,255,255,0.04)" stroke-dasharray="4 4" />
+
+        <!-- Left: Robot with no memory -->
+        <g class="svg-interactive-node activated">
+          <circle cx="100" cy="75" r="28" fill="var(--bg-color)" stroke="var(--danger)" stroke-width="2.5" />
+          <use href="#icon-robot" x="87" y="62" width="26" height="26" style="color: var(--danger);" />
+          <!-- Cross overlay signifying no memory -->
+          <circle cx="118" cy="55" r="8" fill="var(--danger)" />
+          <path d="M115 52 L121 58 M121 52 L115 58" stroke="#FFFFFF" stroke-width="1.5" />
+        </g>
+        <text x="100" y="125" text-anchor="middle" class="svg-node-title" style="font-size:12px; fill:var(--text-muted);">Stateless (No Memory)</text>
+
+        <!-- Right: Robot with memory notebook -->
+        <g class="svg-interactive-node activated">
+          <circle cx="300" cy="75" r="28" fill="var(--bg-color)" stroke="var(--success)" stroke-width="2.5" style="filter: drop-shadow(0 0 10px var(--success-glow));" />
+          <use href="#icon-robot" x="287" y="62" width="26" height="26" style="color: var(--success);" />
+          <!-- Notebook/Memory overlay -->
+          <circle cx="318" cy="55" r="8" fill="var(--success)" />
+          <use href="#icon-memory" x="313" y="50" width="10" height="10" style="color: #FFFFFF;" />
+        </g>
+        <text x="300" y="125" text-anchor="middle" class="svg-node-title" style="font-size:12px; fill:#FFFFFF;">Stateful (Memory Enabled)</text>
+      </svg>
+    </div>
+
+    <!-- Caption -->
+    <div class="animated-element fadeInUp delay-4" style="margin-top: 1rem;">
+      <small style="color: var(--text-dim); font-size: 0.9rem;">Same intelligence. Different application behavior.</small>
+    </div>
+  </div>
+
+  <aside class="notes">
+    In the previous module, we understood what Agentic AI is and how AI agents solve problems. Now we'll answer one of the most important architectural questions while building AI applications: Should your AI application remember users? The answer determines whether you're building a Stateless application or a Stateful application. This decision impacts: User experience, Cost, Scalability, Complexity, and Personalization. Today we'll understand exactly when to choose each.
+  </aside>
+</section>
+
+<!-- Slide 2: Imagine Two Assistants -->
+<section data-section="Stateless vs Stateful" id="slide-two-assistants">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">A Simple Analogy</div>
+      <h2>Imagine Two Assistants</h2>
+    </div>
+
+    <!-- Side-by-Side Assistant Cards -->
+    <div class="dashboard-grid grid-2 animated-element scaleIn delay-2">
+      <!-- Assistant A: Stateless -->
+      <div class="presentation-card glass-panel" style="border-color: rgba(239, 68, 68, 0.2);">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div>
+            <div class="card-title" style="color: var(--danger);">Assistant A (Stateless)</div>
+            <div class="card-subtitle">Zero Context Retention</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul style="gap: 1rem;">
+            <li>Introduces themselves fresh every morning.</li>
+            <li>Requires you to explain your job role repeatedly.</li>
+            <li>Requires you to describe your overarching goals.</li>
+            <li>Has no recollection of yesterday's decisions.</li>
+            <li class="danger" style="font-weight: 600;">Starts from scratch on every interaction.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Assistant B: Stateful -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--success); background: rgba(16, 185, 129, 0.05);">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--success); border-color: var(--success); background: rgba(16, 185, 129, 0.1);">
+            <svg width="22" height="22"><use href="#icon-memory"/></svg>
+          </div>
+          <div>
+            <div class="card-title" style="color: var(--success);">Assistant B (Stateful)</div>
+            <div class="card-subtitle" style="color:#FFFFFF;">Persistent Memory</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul style="gap: 1rem;">
+            <li style="color: #FFFFFF;">Instantly remembers your name and voice.</li>
+            <li style="color: #FFFFFF;">Knows your job context and workspace history.</li>
+            <li style="color: #FFFFFF;">Knows your layout and interface preferences.</li>
+            <li style="color: #FFFFFF;">Continues workflows exactly where you left off.</li>
+            <li style="color: #FFFFFF; font-weight: 600;">Builds knowledge layers over time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question block -->
+    <div class="key-takeaway-banner animated-element fadeInUp delay-4" style="justify-content: center; margin-top: 1.5rem; background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.08);">
+      <span class="takeaway-badge" style="background: var(--secondary);">The Question</span>
+      <p class="takeaway-text" style="font-size: 1.2rem;">
+        Which assistant would you prefer to coordinate your tasks?
+      </p>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Both assistants may be equally intelligent. The only difference is memory. One starts from zero every time. The other remembers everything. That single difference completely changes the user experience.
+  </aside>
+</section>
+
+<!-- Slide 3: What is a Stateless Application? (Definition & Flow) -->
+<section data-section="Stateless vs Stateful" id="slide-stateless-def">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Architecture Overview</div>
+      <h2>What is a Stateless Application?</h2>
+      <p>Every request is treated like a brand-new conversation — the app has zero memory of anything that came before.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Description -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel" style="border-color: rgba(255,255,255,0.03); justify-content: space-between;">
+          <div>
+            <!-- Analogy -->
+            <div style="background: rgba(245,158,11,0.08); border: 1px solid var(--highlight); border-radius: 8px; padding: 0.7rem 0.9rem; margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.7rem;">
+              <span style="font-size: 1.5rem; flex-shrink: 0;">&#9749;</span>
+              <div>
+                <div style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.2rem;">Like visiting a new coffee shop every time</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.5;">The barista doesn't know your name, your usual order, or that you were here yesterday. You tell them everything from scratch. They make your drink. Done. Tomorrow — same thing.</div>
+              </div>
+            </div>
+
+            <small style="color: var(--secondary); font-weight: 700; text-transform: uppercase;">What this means:</small>
+            <ul style="gap: 0.5rem; font-size: 0.9rem; margin-top: 0.5rem;">
+              <li>No chat history saved between sessions</li>
+              <li>No memory of who the user is</li>
+              <li>Every request starts completely fresh</li>
+              <li style="color:#FFFFFF;">Super fast — nothing to load or look up</li>
+              <li style="color:#FFFFFF;">Easy to build — no database needed</li>
+              <li style="color:#FFFFFF;">Perfect for one-shot tasks (translate, calculate, review)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flowchart SVG -->
+      <div class="split-right-pane" style="justify-content: center; align-items: center;">
+        <div class="presentation-card glass-panel" style="justify-content: center; align-items: center; width: 100%; text-align: center;">
+          <h4 style="color:var(--text-dim); margin-bottom: 1rem !important;">How it works:</h4>
+
+          <!-- Visual: 3 separate requests, no connection -->
+          <div style="display: flex; flex-direction: column; gap: 0.8rem; width: 100%; max-width: 260px;">
+            <div style="background: rgba(79,70,229,0.06); border: 1px solid var(--primary); border-radius: 8px; padding: 0.6rem 0.8rem; display: flex; align-items: center; gap: 0.6rem;">
+              <div style="background: var(--primary); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800; color: #FFF; flex-shrink: 0;">1</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-align: left;"><strong style="color:#FFF;">Monday:</strong> "Review my resume" &rarr; feedback</div>
+            </div>
+            <div style="text-align: center; font-size: 0.7rem; color: var(--danger); font-weight: 700;">❌ no memory carried</div>
+            <div style="background: rgba(6,182,212,0.06); border: 1px solid var(--secondary); border-radius: 8px; padding: 0.6rem 0.8rem; display: flex; align-items: center; gap: 0.6rem;">
+              <div style="background: var(--secondary); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800; color: #000; flex-shrink: 0;">2</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-align: left;"><strong style="color:#FFF;">Tuesday:</strong> "Review my resume" &rarr; <em>same</em> feedback</div>
+            </div>
+            <div style="text-align: center; font-size: 0.7rem; color: var(--danger); font-weight: 700;">❌ no memory carried</div>
+            <div style="background: rgba(16,185,129,0.06); border: 1px solid var(--success); border-radius: 8px; padding: 0.6rem 0.8rem; display: flex; align-items: center; gap: 0.6rem;">
+              <div style="background: var(--success); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800; color: #000; flex-shrink: 0;">3</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-align: left;"><strong style="color:#FFF;">Wednesday:</strong> "Review my resume" &rarr; <em>same</em> feedback</div>
+            </div>
+          </div>
+
+          <p style="font-size: 0.72rem !important; color: var(--text-dim); margin-top: 1rem !important; font-style: italic;">Each request is independent — like talking to a goldfish 🐟</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Think of it like visiting a coffee shop where every barista is meeting you for the first time. They don't know your favorite drink. You place your order. They prepare it. The interaction ends. Tomorrow starts from scratch.
+  </aside>
+</section>
+
+<!-- Slide 4: Real-World Stateless AI Applications (Grid) -->
+<section data-section="Stateless vs Stateful" id="slide-stateless-examples">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Applications</div>
+      <h2>Real-World Stateless AI Applications</h2>
+      <p>Tasks where adding memory is unnecessary and increases complexity without adding value.</p>
+    </div>
+
+    <!-- Grid of Applications -->
+    <div class="dashboard-grid grid-4 animated-element scaleIn delay-2" style="grid-template-rows: 1fr 1fr; gap: 1rem;">
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--secondary);"><use href="#icon-search"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Google Search</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Fetches information based purely on the current search query.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--secondary);"><use href="#icon-tools"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Calculator</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Calculates formulas based purely on inputs provided in the request.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--secondary);"><use href="#icon-globe"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Translator</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Converts text from language A to B independently of past texts.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--secondary);"><use href="#icon-planning"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Resume Reviewer</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Critiques qualifications based on uploaded documents in isolation.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-ai"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Grammar Checker</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Analyzes errors in paragraph strings without historical memory.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-email"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Email Generator</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Drafts email templates given simple, standalone text instructions.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-database"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">SQL Generator</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Converts natural queries into SQL syntax using schema files.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-workflow"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Summarizer</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Summarizes articles into bullet lists in single-execution steps.</p>
+      </div>
+    </div>
+
+    <!-- Linear Pipeline Progress bar -->
+    <div class="animated-element fadeInUp delay-4" style="display:flex; justify-content:center; align-items:center; gap:1.5rem; font-family:var(--font-heading); font-weight:700; margin-top: 1.5rem; font-size:1.05rem;">
+      <span style="color:var(--text-muted)">Input</span>
+      <span style="color:var(--text-dim)">→</span>
+      <span style="color:var(--primary)">Processing</span>
+      <span style="color:var(--text-dim)">→</span>
+      <span style="color:var(--secondary)">Output</span>
+      <span style="color:var(--text-dim)">→</span>
+      <span style="color:var(--success)">Done</span>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Notice something interesting. None of these applications actually need to remember you. Every request is independent. Adding memory would increase complexity without creating much additional value.
+  </aside>
+</section>
+
+<!-- Slide 5: What is a Stateful Application? -->
+<section data-section="Stateless vs Stateful" id="slide-stateful-def">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Architecture Overview</div>
+      <h2>What is a Stateful Application?</h2>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Definition & attributes -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color:var(--success); background:rgba(16, 185, 129, 0.04); justify-content:space-between;">
+          <div>
+            <h3 style="font-size:1.25rem; color:var(--success); margin-bottom:0.8rem !important;">Definition</h3>
+            <p style="font-size:1.05rem !important; line-height:1.6 !important; color:#FFFFFF;">
+              A <strong>Stateful AI application</strong> remembers user information across multiple interactions, storing past context to personalize and optimize future responses.
+            </p>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <small style="color:var(--success); font-weight:700; text-transform:uppercase;">Key Characteristics</small>
+            <ul style="gap:0.5rem; font-size:0.9rem; margin-top:0.5rem;">
+              <li style="color:#FFFFFF;">Remembers conversation history and topics</li>
+              <li style="color:#FFFFFF;">Stores active preferences & custom templates</li>
+              <li style="color:#FFFFFF;">Maintains session structures across logins</li>
+              <li style="color:#FFFFFF;">Highly personalized response content</li>
+              <li style="color:#FFFFFF;">Accumulates context over extended periods</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Architecture SVG -->
+      <div class="split-right-pane" style="justify-content:center; align-items:center;">
+        <div class="presentation-card glass-panel" style="justify-content:center; align-items:center; width:100%;">
+          <h4 style="color:var(--text-dim); margin-bottom:1rem !important;">Stateful Architecture</h4>
+
+          <svg viewBox="0 0 200 210" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:180px; width:100%;">
+            <!-- Paths -->
+            <path d="M100 30 V55" stroke="var(--primary)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M100 75 V100" stroke="var(--primary)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M100 120 V145" stroke="var(--primary)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M100 165 V190" stroke="var(--secondary)" stroke-width="1.5" class="svg-animate-path" />
+            <!-- Feedback memory loop -->
+            <path d="M100 165 H160 V87 H120" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="3 3" class="svg-animate-path" data-delay="1.2s" />
+
+            <!-- User Node -->
+            <circle cx="100" cy="20" r="10" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="1.5" />
+            <text x="100" y="23" text-anchor="middle" font-size="8" fill="var(--text-muted)" font-family="var(--font-heading)">User</text>
+
+            <!-- Session Node -->
+            <rect x="70" y="55" width="60" height="20" rx="4" fill="var(--bg-color)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="100" y="67" text-anchor="middle" font-size="8" fill="var(--text-primary)">Session</text>
+
+            <!-- Memory Node -->
+            <rect x="70" y="100" width="60" height="20" rx="4" fill="var(--bg-color)" stroke="var(--success)" stroke-width="1.5" style="filter: drop-shadow(0 0 4px var(--success-glow));" />
+            <text x="100" y="112" text-anchor="middle" font-size="8" fill="var(--success)" font-weight="700">Memory</text>
+
+            <!-- Agent Node -->
+            <rect x="70" y="145" width="60" height="20" rx="4" fill="var(--bg-color)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="100" y="157" text-anchor="middle" font-size="8" fill="var(--text-primary)">AI Agent</text>
+
+            <!-- Response Node -->
+            <circle cx="100" cy="200" r="10" fill="var(--bg-color)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="100" y="203" text-anchor="middle" font-size="8" fill="var(--secondary)">Out</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Instead of treating every interaction independently, the application builds a relationship with the user. Every conversation makes it more useful. Every interaction adds more context.
+  </aside>
+</section>
+
+<!-- Slide 6: Real-World Stateful AI Applications (Grid) -->
+<section data-section="Stateless vs Stateful" id="slide-stateful-examples">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Applications</div>
+      <h2>Real-World Stateful AI Applications</h2>
+      <p>Applications that become significantly more valuable as they build user context over time.</p>
+    </div>
+
+    <!-- Grid of Stateful Applications -->
+    <div class="dashboard-grid grid-4 animated-element scaleIn delay-2" style="grid-template-rows: 1fr 1fr; gap: 1rem;">
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--success);"><use href="#icon-ai"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">ChatGPT</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Retains conversation history, reference details, and tone guides.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--success);"><use href="#icon-planning"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Claude Projects</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Shares persistent file uploads and instructions across sessions.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--success);"><use href="#icon-tools"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Cursor Editor</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Indexes codebases, remembering index updates and imports.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--success);"><use href="#icon-robot"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">AI Tutor</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Tracks user progress, completed modules, and speed scores.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-globe"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Career Coach</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Remembers background details, target roles, and interview logs.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-brain"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Healthcare App</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Logs daily symptoms, drug schedules, and historical vitals.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-database"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Research Agent</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Accumulates citations, drafts papers, and cross-references folders.</p>
+      </div>
+
+      <div class="presentation-card glass-panel" style="padding: 1rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom: 0.5rem;">
+          <svg width="18" height="18" style="color: var(--primary);"><use href="#icon-api"/></svg>
+          <h4 style="font-size: 0.95rem !important; margin: 0 !important; color:#FFFFFF;">Finance Advisor</h4>
+        </div>
+        <p style="font-size: 0.75rem !important; line-height: 1.3 !important;">Tracks investment allocations, active budgets, and tax dates.</p>
+      </div>
+    </div>
+
+    <!-- Session Pipeline bar -->
+    <div class="animated-element fadeInUp delay-4" style="display:flex; justify-content:center; align-items:center; gap:1.5rem; font-family:var(--font-heading); font-weight:700; margin-top: 1.5rem; font-size:1.05rem;">
+      <span style="color:var(--text-muted)">Conversation</span>
+      <span style="color:var(--text-dim)">→</span>
+      <span style="color:var(--primary)">Remember Context</span>
+      <span style="color:var(--text-dim)">→</span>
+      <span style="color:var(--secondary)">Personalize</span>
+      <span style="color:var(--text-dim)">→</span>
+      <span style="color:var(--success)">Improve Output</span>
+    </div>
+  </div>
+
+  <aside class="notes">
+    These applications become more valuable the more you use them. They don't simply answer questions. They build context and continue from previous interactions.
+  </aside>
+</section>
+
+<!-- Slide 7: The Same Question, Two Different Experiences -->
+<section data-section="Stateless vs Stateful" id="slide-same-question">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Concrete Comparison</div>
+      <h2>One Question, Two Experiences</h2>
+      <p style="font-size: 1rem !important; font-style: italic; color:#FFFFFF;">User Request: "Recommend a learning path for becoming an AI Engineer."</p>
+    </div>
+
+    <!-- Comparison grids -->
+    <div class="dashboard-grid grid-2 animated-element scaleIn delay-2">
+      <!-- Stateless Experience -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row" style="margin-bottom: 1rem;">
+          <span style="font-size: 0.8rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; color: var(--text-muted)">Stateless response</span>
+        </div>
+        <div class="card-body">
+          <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Generic Roadmap</h4>
+          <p style="font-size:0.85rem !important; color:var(--text-muted); margin-bottom: 0.8rem !important;">Provides a general list of subjects suitable for anyone:</p>
+          <ul style="gap: 0.4rem; font-size: 0.85rem; padding-left: 0.5rem;">
+            <li class="danger">1. Learn basic Python syntax</li>
+            <li class="danger">2. Understand linear algebra & calculus</li>
+            <li class="danger">3. Study machine learning theory</li>
+            <li class="danger">4. Learn PyTorch or TensorFlow libraries</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Stateful Experience -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--success); background: rgba(16, 185, 129, 0.04);">
+        <div class="card-header-row" style="margin-bottom: 1rem;">
+          <span style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; color: var(--success)">Stateful response</span>
+        </div>
+        <div class="card-body">
+          <h4 style="color: var(--success); margin-bottom: 0.5rem !important;">Personalized Learning Plan</h4>
+          <p style="font-size:0.85rem !important; color:var(--text-muted); margin-bottom: 0.8rem !important;">Reads remembered context to customize the roadmap:</p>
+          <ul style="gap: 0.4rem; font-size: 0.85rem; padding-left: 0.5rem;">
+            <li style="color:#FFFFFF;">✔ Skipped Python (User already a Web Developer)</li>
+            <li style="color:#FFFFFF;">✔ Customized math links (Focuses on vector embedding spaces)</li>
+            <li style="color:#FFFFFF;">✔ Structured course milestones based on 5 hours/week free time</li>
+            <li style="color:#FFFFFF;">✔ Focuses on building agents (Fits user goal: build SaaS startup)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    The intelligence of the model may be identical. The difference comes from the application's ability to use context. Memory enables personalization.
+  </aside>
+</section>
+
+<!-- Slide 8: Stateless vs Stateful Comparison Matrix -->
+<section data-section="Stateless vs Stateful" id="slide-comparison-matrix">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Summary Table</div>
+      <h2>Stateless vs Stateful</h2>
+    </div>
+
+    <!-- Row comparison matrix -->
+    <div class="comparison-table-alternative animated-element scaleIn delay-2" style="font-size: 0.85rem;">
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Stateless</div>
+          <div class="comparison-col-text">No session memory</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--success);">Stateful</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Context-aware memory enabled</div>
+        </div>
+      </div>
+
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Stateless</div>
+          <div class="comparison-col-text">Independent, standalone requests</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--success);">Stateful</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Connected conversation threads</div>
+        </div>
+      </div>
+
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Stateless</div>
+          <div class="comparison-col-text">Easy to scale (low infrastructure needs)</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--success);">Stateful</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Complex database and session routing</div>
+        </div>
+      </div>
+
+      <div class="comparison-row">
+        <div class="comparison-col-left">
+          <div class="comparison-col-title">Stateless</div>
+          <div class="comparison-col-text">Generic response profiles</div>
+        </div>
+        <div>
+          <div class="comparison-col-title" style="color: var(--success);">Stateful</div>
+          <div class="comparison-col-text" style="color:#FFFFFF; font-weight:600;">Highly personalized response content</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Neither architecture is universally better. The right choice depends entirely on the problem you're trying to solve.
+  </aside>
+</section>
+
+<!-- Slide 9: When Should You Choose Stateless? -->
+<section data-section="Stateless vs Stateful" id="slide-choose-stateless">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Design Decisions</div>
+      <h2>When Should You Choose Stateless?</h2>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Checklist -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel" style="justify-content:space-between;">
+          <div>
+            <h3 style="font-size:1.15rem; color:var(--secondary); margin-bottom: 0.5rem !important;">Target Scenarios</h3>
+            <ul style="gap:0.6rem; font-size:0.9rem;">
+              <li>Every input query stands on its own.</li>
+              <li>Personalization or history adds no value.</li>
+              <li>Minimal server latency is a primary requirement.</li>
+              <li>Server infrastructure budget is strictly limited.</li>
+              <li>High-volume horizontal scaling is anticipated.</li>
+            </ul>
+          </div>
+
+          <div style="background: rgba(79, 70, 229, 0.05); padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(79, 70, 229, 0.2);">
+            <small style="color:var(--primary); font-weight:700; display:block; margin-bottom:0.2rem;">Architectural Tip</small>
+            <p style="font-size:0.8rem !important; margin:0 !important; color:var(--text-muted);">
+              Many applications become overly complex because developers enable state storage by default. If remembering doesn't explicitly help, stay stateless.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Examples list -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color:var(--secondary);">
+          <h4 style="color:var(--secondary); margin-bottom:0.8rem !important;">Ideal Tasks</h4>
+          <ul style="gap:0.6rem; font-size:0.85rem;">
+            <li style="color:#FFFFFF;">✔ Translation APIs (English to German)</li>
+            <li style="color:#FFFFFF;">✔ Grammar checkers & lint engines</li>
+            <li style="color:#FFFFFF;">✔ Document summarizers (Text → Bullet list)</li>
+            <li style="color:#FFFFFF;">✔ SQL query compilers</li>
+            <li style="color:#FFFFFF;">✔ Resume parser & scanner engines</li>
+            <li style="color:#FFFFFF;">✔ Standalone code formatter services</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Many AI applications become overly complicated because developers add memory by default. Always ask: Does remembering previous interactions actually improve the user experience? If the answer is no, keep the application stateless.
+  </aside>
+</section>
+
+<!-- Slide 10: When Should You Choose Stateful? (Memory Tree Illustration) -->
+<section data-section="Stateless vs Stateful" id="slide-choose-stateful">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Design Decisions</div>
+      <h2>When Should You Choose Stateful?</h2>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Checklist -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel" style="justify-content:space-between; border-color:rgba(16, 185, 129, 0.15);">
+          <div>
+            <h3 style="font-size:1.15rem; color:var(--success); margin-bottom: 0.5rem !important;">Target Scenarios</h3>
+            <ul style="gap:0.4rem; font-size:0.8rem; list-style:none; padding-left:0; margin-top:0.4rem;">
+              <li style="color:#FFFFFF; margin-bottom:0.4rem;">
+                <strong>1. Frequent Visits (Profile Sync)</strong><br>
+                <span style="color:var(--text-muted); font-size:0.75rem;">Ex: A fitness app remembering weight logs and injury history across daily logins.</span>
+              </li>
+              <li style="color:#FFFFFF; margin-bottom:0.4rem;">
+                <strong>2. Conversational Context</strong><br>
+                <span style="color:var(--text-muted); font-size:0.75rem;">Ex: A support agent remembering shipping issues from your last message.</span>
+              </li>
+              <li style="color:#FFFFFF; margin-bottom:0.4rem;">
+                <strong>3. Preference-Driven Logic</strong><br>
+                <span style="color:var(--text-muted); font-size:0.75rem;">Ex: A code helper remembering your coding language (TypeScript) & formatting rules.</span>
+              </li>
+              <li style="color:#FFFFFF; margin-bottom:0.4rem;">
+                <strong>4. Multi-Session Iterative Planning</strong><br>
+                <span style="color:var(--text-muted); font-size:0.75rem;">Ex: A trip assistant booking flights on Monday and hotel stays on Wednesday.</span>
+              </li>
+              <li style="color:#FFFFFF; margin-bottom:0.4rem;">
+                <strong>5. History-Based Self-Correction</strong><br>
+                <span style="color:var(--text-muted); font-size:0.75rem;">Ex: A tutor identifying grammar errors and auto-queuing relevant practice drills.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div style="background: rgba(16, 185, 129, 0.05); padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2);">
+            <small style="color:var(--success); font-weight:700; display:block; margin-bottom:0.2rem;">Architectural Goal</small>
+            <p style="font-size:0.8rem !important; margin:0 !important; color:var(--text-muted);">
+              Use stateful patterns to build long-term relationships where every user login becomes more personalized and valuable.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG representation of growing knowledge tree -->
+      <div class="split-right-pane" style="justify-content:center; align-items:center;">
+        <div class="presentation-card glass-panel" style="justify-content:center; align-items:center; width:100%;">
+          <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 180px; width: 100%;">
+            <!-- Stem -->
+            <path d="M100 140 V100" stroke="var(--success)" stroke-width="3" class="svg-animate-path" />
+            
+            <!-- Branches -->
+            <path d="M100 100 L70 70" stroke="var(--success)" stroke-width="2" class="svg-animate-path" />
+            <path d="M100 100 L130 70" stroke="var(--success)" stroke-width="2" class="svg-animate-path" />
+            <path d="M70 70 L50 50" stroke="var(--success)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M70 70 L90 50" stroke="var(--success)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M130 70 L110 50" stroke="var(--success)" stroke-width="1.5" class="svg-animate-path" />
+            <path d="M130 70 L150 50" stroke="var(--success)" stroke-width="1.5" class="svg-animate-path" />
+
+            <!-- Leaves (Knowledge Nodes) -->
+            <circle cx="50" cy="50" r="5" fill="var(--success)" />
+            <circle cx="90" cy="50" r="5" fill="var(--success)" />
+            <circle cx="110" cy="50" r="5" fill="var(--secondary)" />
+            <circle cx="150" cy="50" r="5" fill="var(--secondary)" />
+            
+            <circle cx="70" cy="70" r="3" fill="var(--success)" style="opacity:0.6" />
+            <circle cx="130" cy="70" r="3" fill="var(--secondary)" style="opacity:0.6" />
+
+            <text x="100" y="155" text-anchor="middle" font-size="8" fill="var(--success)" font-family="var(--font-heading)" font-weight="700">Accumulated Knowledge</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Stateful applications are designed for long-term interaction. Every conversation makes the application more personalized and useful.
+  </aside>
+</section>
+
+<!-- Slide 11: How Memory Changes an AI Application -->
+<section data-section="Stateless vs Stateful" id="slide-memory-loops">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Workflow Differences</div>
+      <h2>How Memory Changes an AI Application</h2>
+    </div>
+
+    <!-- Side-by-side loops comparison -->
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Without Memory -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panel" style="justify-content:center;">
+          <h4 style="color:var(--text-dim); text-align:center; margin-bottom:1.5rem !important;">Without Memory</h4>
+          
+          <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+            <div style="background:rgba(255,255,255,0.02); border:1px solid var(--card-border); padding:0.6rem 1.2rem; border-radius:6px; font-size:0.9rem; font-weight:700;">Question</div>
+            <div style="color:var(--text-dim); font-size:1rem;">↓</div>
+            <div style="background:rgba(79,70,229,0.1); border:1px solid var(--primary); padding:0.6rem 1.2rem; border-radius:6px; font-size:0.9rem; font-weight:700;">Answer</div>
+            <div style="color:var(--text-dim); font-size:1rem;">↓</div>
+            <div style="background:rgba(255,255,255,0.05); padding:0.6rem 1.2rem; border-radius:6px; font-size:0.8rem; color:var(--text-dim);">Done</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- With Memory -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel highlighted" style="border-color:var(--success); background:rgba(16, 185, 129, 0.04); justify-content:center;">
+          <h4 style="color:var(--success); text-align:center; margin-bottom:1.5rem !important;">With Memory</h4>
+
+          <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+            <div style="background:rgba(255,255,255,0.02); border:1px solid var(--card-border); padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:700;">Question</div>
+            <div style="color:var(--text-dim); font-size:0.8rem; margin: -2px 0;">↓</div>
+            <div style="background:rgba(79,70,229,0.1); border:1px solid var(--primary); padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:700;">Answer</div>
+            <div style="color:var(--text-dim); font-size:0.8rem; margin: -2px 0;">↓</div>
+            <div style="background:rgba(16, 185, 129, 0.1); border:1px dashed var(--success); padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:700; color:#FFFFFF;">Store Context (DB Write)</div>
+            <div style="color:var(--text-dim); font-size:0.8rem; margin: -2px 0;">↓</div>
+            <div style="background:rgba(6, 182, 212, 0.1); border:1px dashed var(--secondary); padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:700; color:#FFFFFF;">Retrieve Context (DB Read)</div>
+            <div style="color:var(--text-dim); font-size:0.8rem; margin: -2px 0;">↓</div>
+            <div style="background:rgba(16, 185, 129, 0.1); border:1px solid var(--success); padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:700; color:var(--success);">Personalized Follow-up</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Notice the additional steps. Memory isn't simply about storing chat history. It allows the application to build context over time, making every future interaction more relevant and personalized.
+  </aside>
+</section>
+
+<!-- Slide 12: Choosing the Right Architecture (Decision Tree SVG) -->
+<section data-section="Stateless vs Stateful" id="slide-architecture-decision">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Design Blueprint</div>
+      <h2>Choosing the Right Architecture</h2>
+    </div>
+
+    <!-- Decision Tree Diagram -->
+    <div class="svg-diagram-wrapper animated-element scaleIn delay-2" style="max-width: 650px; margin: 0 auto; width: 100%;">
+      <svg viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+        <!-- Connecting paths -->
+        <g stroke="var(--primary)" stroke-width="2">
+          <!-- Root to Yes/No split -->
+          <path d="M250 55 V100" class="svg-animate-path" />
+          <path d="M250 100 H120 V130" class="svg-animate-path" />
+          <path d="M250 100 H380 V130" class="svg-animate-path" />
+        </g>
+
+        <!-- Root Node (Question) -->
+        <rect x="150" y="5" width="200" height="50" rx="8" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <text x="250" y="27" text-anchor="middle" class="svg-node-title" style="font-size:10px;">Do you need to remember context</text>
+        <text x="250" y="42" text-anchor="middle" class="svg-node-title" style="font-size:10px;">from previous logins?</text>
+
+        <!-- Labels on branches -->
+        <rect x="165" y="85" width="30" height="16" rx="4" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="1" />
+        <text x="180" y="96" text-anchor="middle" font-size="8" fill="var(--danger)" font-weight="700">NO</text>
+        
+        <rect x="305" y="85" width="30" height="16" rx="4" fill="var(--bg-color)" stroke="var(--card-border)" stroke-width="1" />
+        <text x="320" y="96" text-anchor="middle" font-size="8" fill="var(--success)" font-weight="700">YES</text>
+
+        <!-- Left Node: Stateless -->
+        <rect x="70" y="130" width="100" height="50" rx="8" fill="rgba(6, 182, 212, 0.05)" stroke="var(--secondary)" stroke-width="2" />
+        <text x="120" y="152" text-anchor="middle" class="svg-node-title" style="font-size:11px; fill:var(--secondary);">Stateless App</text>
+        <text x="120" y="167" text-anchor="middle" class="svg-node-text" style="font-size:8px; fill:var(--text-dim);">Translator, Reviewer</text>
+
+        <!-- Right Node: Stateful -->
+        <rect x="330" y="130" width="100" height="50" rx="8" fill="rgba(16, 185, 129, 0.05)" stroke="var(--success)" stroke-width="2" />
+        <text x="380" y="152" text-anchor="middle" class="svg-node-title" style="font-size:11px; fill:var(--success);">Stateful App</text>
+        <text x="380" y="167" text-anchor="middle" class="svg-node-text" style="font-size:8px; fill:var(--text-dim);">AI Coach, Personal Assistant</text>
+      </svg>
+    </div>
+
+    <!-- Design Principle Slogan -->
+    <div class="key-takeaway-banner animated-element fadeInUp delay-4" style="justify-content: center; margin-top: 1rem; background: rgba(6,182,212,0.04); border-color: var(--secondary);">
+      <span class="takeaway-badge">Design Principle</span>
+      <p class="takeaway-text" style="font-size: 1.15rem; color: #FFFFFF;">
+        Start Stateless. Add State only when it creates meaningful user value.
+      </p>
+    </div>
+  </div>
+
+  <aside class="notes">
+    One of the biggest mistakes engineers make is assuming every AI application needs memory. Memory introduces additional complexity: Session management, Persistent storage, Privacy considerations, Higher infrastructure costs, and More challenging debugging. A good engineer starts with the simplest architecture that solves the problem and adds state only when the use case genuinely demands it.
+  </aside>
+</section>
+
+<!-- Slide 13: Key Takeaways & Transition -->
+<section data-section="Stateless vs Stateful" id="slide-part3-takeaways">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Summary</div>
+      <h2>Key Takeaways</h2>
+      <p>Two architectures, two superpowers. Neither is better — each shines in different situations.</p>
+    </div>
+
+    <div class="dashboard-grid grid-2 animated-element scaleIn delay-2" style="gap: 1.5rem;">
+
+      <!-- Stateless Card -->
+      <div class="presentation-card glass-panel" style="padding: 1.3rem; justify-content: space-between;">
+        <div>
+          <!-- Card Header -->
+          <div style="display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem;">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(79,70,229,0.12); border: 1px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">⚡</div>
+            <div>
+              <h4 style="color: var(--primary); font-size: 1.05rem !important; margin: 0 !important;">Stateless</h4>
+              <div style="font-size: 0.65rem; color: var(--text-dim);">Simple &amp; fast</div>
+            </div>
+          </div>
+
+          <!-- Traits -->
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: var(--text-muted);">
+              <span style="font-size: 0.95rem;">🚀</span> Lightning fast — nothing to load
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: var(--text-muted);">
+              <span style="font-size: 0.95rem;">💰</span> Cheap to run — no database needed
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: var(--text-muted);">
+              <span style="font-size: 0.95rem;">📦</span> Easy to scale — add more servers anytime
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: var(--text-muted);">
+              <span style="font-size: 0.95rem;">🎯</span> Perfect for one-shot tasks
+            </div>
+          </div>
+
+          <!-- When to use -->
+          <div style="background: rgba(79,70,229,0.06); border: 1px solid rgba(79,70,229,0.25); border-radius: 8px; padding: 0.55rem 0.7rem;">
+            <div style="font-size: 0.62rem; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.2rem;">When to use:</div>
+            <div style="font-size: 0.73rem; color: var(--text-muted); line-height: 1.5;">Translation, code review, single-question Q&amp;A, grammar checking, image generation</div>
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.5rem; margin-top: 0.8rem; font-size: 0.68rem; color: var(--text-dim); text-align: center; font-style: italic;">
+          "I don't need to know who you are — just tell me what you need right now."
+        </div>
+      </div>
+
+      <!-- Stateful Card -->
+      <div class="presentation-card glass-panel highlighted" style="padding: 1.3rem; justify-content: space-between; border-color: var(--secondary);">
+        <div>
+          <!-- Card Header -->
+          <div style="display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem;">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(6,182,212,0.12); border: 1px solid var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">🧠</div>
+            <div>
+              <h4 style="color: var(--secondary); font-size: 1.05rem !important; margin: 0 !important;">Stateful</h4>
+              <div style="font-size: 0.65rem; color: var(--text-dim);">Smart &amp; personal</div>
+            </div>
+          </div>
+
+          <!-- Traits -->
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: #FFFFFF;">
+              <span style="font-size: 0.95rem;">🔄</span> Remembers past conversations
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: #FFFFFF;">
+              <span style="font-size: 0.95rem;">📈</span> Tracks progress over time
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: #FFFFFF;">
+              <span style="font-size: 0.95rem;">❤️</span> Builds user trust &amp; satisfaction
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; color: #FFFFFF;">
+              <span style="font-size: 0.95rem;">🤖</span> Powers coaches, tutors &amp; assistants
+            </div>
+          </div>
+
+          <!-- When to use -->
+          <div style="background: rgba(6,182,212,0.06); border: 1px solid rgba(6,182,212,0.25); border-radius: 8px; padding: 0.55rem 0.7rem;">
+            <div style="font-size: 0.62rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.2rem;">When to use:</div>
+            <div style="font-size: 0.73rem; color: var(--text-muted); line-height: 1.5;">Career coaching, health tracking, learning platforms, customer support, personal finance</div>
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.5rem; margin-top: 0.8rem; font-size: 0.68rem; color: var(--secondary); text-align: center; font-style: italic;">
+          "I know your history — let me help you do even better today."
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Transition Banner -->
+    <div class="key-takeaway-banner animated-element fadeInUp delay-4" style="margin-top: 1.2rem; background: linear-gradient(90deg, rgba(79,70,229,0.1) 0%, rgba(6,182,212,0.1) 100%);">
+      <span class="takeaway-badge" style="background: var(--highlight);">Next Steps</span>
+      <p class="takeaway-text" style="font-size: 1rem; font-weight:600; color:#FFFFFF;">
+        Let's put this into practice. We'll begin by building a Stateless AI Agent!
+      </p>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Recap quickly: stateless = goldfish memory, fast, cheap. Stateful = elephant memory, personal, powerful. Now let's actually build the stateless one first so they feel the difference when we add memory later.
+  </aside>
+</section>

@@ -1,0 +1,700 @@
+<!-- PART 2: UNDERSTANDING AI AGENTS (30 Minutes) -->
+
+<!-- Slide 1: Title Slide (What is an AI Agent?) -->
+<section data-section="Understanding Agents" id="slide-part2-intro">
+  <div class="slide-content-wrapper" style="justify-content: center; text-align: center; position: relative;">
+    <div class="animated-element fadeInUp">
+      <div class="slide-subtitle" style="font-size: 1.4rem;">Workshop Module 2</div>
+      <h1 style="font-size: 4.5rem !important; margin-bottom: 0.2em !important;">What is an AI Agent?</h1>
+      <h3 style="font-size: 2.2rem !important; color: #FFFFFF; font-weight: 500 !important; margin-bottom: 1.5em !important; background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Understanding the Building Block of Agentic AI
+      </h3>
+      <p style="font-size: 1.4rem !important; max-width: 800px; margin: 0 auto 2.5rem auto !important; color: var(--text-muted);">
+        From Intelligent Conversations to Intelligent Actions
+      </p>
+    </div>
+
+    <!-- Agent Hub Graphic (Central agent connected to multiple tools) -->
+    <div class="animated-element scaleIn delay-2" style="margin: 0 auto; max-width: 550px; width: 100%;">
+      <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="svg-diagram">
+        <!-- Connecting paths -->
+        <g stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3">
+          <path d="M200 100 L90 50" class="svg-animate-path" />
+          <path d="M200 100 L310 50" class="svg-animate-path" />
+          <path d="M200 100 L90 150" class="svg-animate-path" />
+          <path d="M200 100 L310 150" class="svg-animate-path" />
+          <path d="M200 100 L200 40" class="svg-animate-path" />
+          <path d="M200 100 L200 160" class="svg-animate-path" />
+        </g>
+
+        <!-- Central Agent Node -->
+        <circle cx="200" cy="100" r="32" fill="var(--bg-color)" stroke="var(--secondary)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--secondary-glow));" />
+        <use href="#icon-robot" x="185" y="85" width="30" height="30" style="color: var(--secondary);" />
+
+        <!-- Surrounding Tool Nodes -->
+        <!-- Email -->
+        <circle cx="90" cy="50" r="16" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <use href="#icon-email" x="81" y="41" width="18" height="18" style="color: var(--text-muted);" />
+        
+        <!-- Calendar -->
+        <circle cx="310" cy="50" r="16" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <use href="#icon-calendar" x="301" y="41" width="18" height="18" style="color: var(--text-muted);" />
+
+        <!-- Database -->
+        <circle cx="90" cy="150" r="16" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <use href="#icon-database" x="81" y="141" width="18" height="18" style="color: var(--text-muted);" />
+
+        <!-- APIs -->
+        <circle cx="310" cy="150" r="16" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <use href="#icon-api" x="301" y="141" width="18" height="18" style="color: var(--text-muted);" />
+
+        <!-- Search / Browser -->
+        <circle cx="200" cy="40" r="16" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <use href="#icon-search" x="191" y="31" width="18" height="18" style="color: var(--text-muted);" />
+
+        <!-- Planning / Docs -->
+        <circle cx="200" cy="160" r="16" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <use href="#icon-planning" x="191" y="151" width="18" height="18" style="color: var(--text-muted);" />
+      </svg>
+    </div>
+
+    <!-- Capsule Badge -->
+    <div class="animated-element fadeInUp delay-4" style="margin-top: 1rem;">
+      <span style="background: rgba(6, 182, 212, 0.05); border: 1px solid var(--secondary); color: #FFFFFF; font-weight: 600; font-family: var(--font-heading); padding: 0.6rem 1.4rem; border-radius: 30px; font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase;">
+        An AI Agent is designed to achieve goals—not just answer questions.
+      </span>
+    </div>
+  </div>
+
+  <aside class="notes">
+    In the previous section, we learned that Agentic AI focuses on achieving goals rather than simply answering questions.
+    But this raises an important question. What exactly is an AI Agent?
+    An AI Agent is much more than a chatbot. It is an intelligent software system capable of understanding a goal, planning how to achieve it, using external tools, remembering important information, making decisions, and adapting to new information while working toward a desired outcome.
+    Think of it as an intelligent digital worker rather than an intelligent search engine.
+  </aside>
+</section>
+
+<!-- Slide 2: Defining an AI Agent (Circular Capabilities Layout) -->
+<section data-section="Understanding Agents" id="slide-agent-definition">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Formal Definition</div>
+      <h2>Defining an AI Agent</h2>
+    </div>
+
+    <!-- Definition Quote Block -->
+    <div class="animated-element scaleIn delay-1" style="background: rgba(255,255,255,0.01); border-left: 4px solid var(--secondary); padding: 1.2rem 2rem; border-radius: 0 12px 12px 0; margin-bottom: 2rem;">
+      <p style="font-size: 1.35rem !important; line-height: 1.6 !important; font-family: var(--font-heading); color: #FFFFFF; font-weight: 500; margin: 0 !important;">
+        "An AI Agent is an autonomous software system that can perceive information, reason about a problem, make decisions, use tools, and perform actions to achieve a specific goal with minimal human intervention."
+      </p>
+    </div>
+
+    <!-- Circular Capabilities Grid (Replaces circular arrangement with highly readable responsive cards layout) -->
+    <div class="slide-subtitle animated-element fadeInUp delay-2" style="font-size: 0.9rem; margin-bottom: 0.8rem;">Key Characteristics</div>
+    <div class="dashboard-grid grid-4 animated-element scaleIn delay-3" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Goal-Oriented</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Works towards targets, not just single prompts.</p>
+      </div>
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Autonomous</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Executes steps with minimal human intervention.</p>
+      </div>
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Adaptive</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Changes behavior based on environment updates.</p>
+      </div>
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Interactive</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Communicates with users, environments and APIs.</p>
+      </div>
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Decision Maker</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Selects the best path dynamically.</p>
+      </div>
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Tool Usage</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Invokes software, calculators and web search.</p>
+      </div>
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Memory</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Stores preferences, status logs and workflows.</p>
+      </div>
+      <div class="presentation-card glass-panel" style="padding: 1.2rem;">
+        <h4 style="color: var(--secondary); margin-bottom: 0.4rem !important;">Self-Learning</h4>
+        <p style="font-size: 0.8rem !important; margin: 0 !important; line-height: 1.3 !important;">Optimizes loops from historical results.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Notice that nowhere in this definition do we mention writing text. Generating text is only one capability. The defining feature of an AI Agent is its ability to take action.
+  </aside>
+</section>
+
+<!-- Slide 3: Human Assistant vs AI Agent (Split Layout) -->
+<section data-section="Understanding Agents" id="slide-human-vs-agent">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Role Comparison</div>
+      <h2>Human Assistant vs AI Agent</h2>
+    </div>
+
+    <!-- Split-screen Comparison Grid -->
+    <div class="dashboard-grid grid-2 animated-element scaleIn delay-2">
+      <!-- Human Assistant Card -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--highlight);">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M18 21v-2a4 4 0 0 0-4-4H10a4 4 0 0 0-4 4v2"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Human Assistant</div>
+            <div class="card-subtitle">Biological Capabilities</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul style="gap: 0.8rem;">
+            <li>Understands natural requests & tone</li>
+            <li>Remembers preferences and key client details</li>
+            <li>Uses office software and desktop browsers</li>
+            <li>Plans steps to organize events or travel</li>
+            <li>Makes custom context-aware decisions</li>
+            <li>Executes administrative workflows</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AI Agent Card -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary);">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--secondary); background: rgba(6,182,212,0.1);">
+            <svg width="22" height="22"><use href="#icon-robot"/></svg>
+          </div>
+          <div>
+            <div class="card-title" style="color: var(--secondary);">Digital AI Agent</div>
+            <div class="card-subtitle" style="color: #FFFFFF;">Software Equivalence</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul style="gap: 0.8rem;">
+            <li style="color: #FFFFFF;">Understands prompts and high-level goals</li>
+            <li style="color: #FFFFFF;">Stores memory (Vector embeddings & databases)</li>
+            <li style="color: #FFFFFF;">Uses APIs, webhooks, and digital tools</li>
+            <li style="color: #FFFFFF;">Creates structured step-by-step execution plans</li>
+            <li style="color: #FFFFFF;">Uses reasoning models (LLM prompts & loops)</li>
+            <li style="color: #FFFFFF;">Executes background workflows autonomously</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Objective Slogan Banner -->
+    <div class="key-takeaway-banner animated-element fadeInUp delay-4" style="margin-top: 1.5rem; justify-content: center; background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.1);">
+      <span class="takeaway-badge" style="background: var(--primary);">Common Objective</span>
+      <p class="takeaway-text" style="font-size: 1.15rem;">
+        Both exist to reduce human effort and coordinate multiple tools to get things done.
+      </p>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Imagine hiring a highly efficient personal assistant. You don't hire them because they can answer questions. You hire them because they can get things done. An AI Agent is designed with the same philosophy.
+  </aside>
+</section>
+
+<!-- Slide 4: Anatomy of an AI Agent (Animated SVG Workflow Chart) -->
+<section data-section="Understanding Agents" id="slide-anatomy">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Inside the Architecture</div>
+      <h2>Anatomy of an AI Agent</h2>
+      <p>Every successful AI agent operates by coordinating several essential modules.</p>
+    </div>
+
+    <!-- Interactive SVG Architecture Diagram -->
+    <div class="svg-diagram-wrapper animated-element scaleIn delay-2" style="max-width: 750px; margin: 0 auto; width: 100%;">
+      <svg viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+        <!-- Flow Connectors -->
+        <g stroke="var(--primary)" stroke-width="2">
+          <!-- Goal to Reasoning -->
+          <path d="M70 120 h70" class="svg-animate-path" />
+          <!-- Reasoning to Pillars -->
+          <path d="M220 120 h40" class="svg-animate-path" />
+          <path d="M240 120 V50 h20" class="svg-animate-path" />
+          <path d="M240 120 V190 h20" class="svg-animate-path" />
+          <!-- Pillars to Action -->
+          <path d="M380 50 h20 V120" class="svg-animate-path" />
+          <path d="M380 120 h20" class="svg-animate-path" />
+          <path d="M380 190 h20 V120" class="svg-animate-path" />
+          <!-- Action to Observation -->
+          <path d="M480 120 h40" class="svg-animate-path" />
+          <!-- Feedback Loop back to Reasoning -->
+          <path d="M540 135 V220 H180 V150" stroke="var(--secondary)" stroke-dasharray="4 4" class="svg-animate-path" data-delay="1.5s" />
+        </g>
+
+        <!-- Goal Node -->
+        <rect x="10" y="95" width="60" height="50" rx="8" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <text x="40" y="125" text-anchor="middle" class="svg-node-title" style="font-size:12px;">Goal</text>
+
+        <!-- Reasoning Engine Hub -->
+        <rect x="140" y="90" width="80" height="60" rx="10" fill="rgba(79, 70, 229, 0.1)" stroke="var(--primary)" stroke-width="2" />
+        <use href="#icon-brain" x="168" y="98" width="24" height="24" style="color: var(--primary);" />
+        <text x="180" y="140" text-anchor="middle" class="svg-node-title" style="font-size:10px;">LLM Engine</text>
+
+        <!-- Pillars: Memory, Planning, Tools -->
+        <!-- Memory -->
+        <rect x="280" y="25" width="100" height="50" rx="8" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <text x="330" y="48" text-anchor="middle" class="svg-node-title" style="font-size:11px;">Memory</text>
+        <text x="330" y="63" text-anchor="middle" class="svg-node-text" style="font-size:8px; fill:var(--text-dim);">Context / History</text>
+
+        <!-- Planning -->
+        <rect x="280" y="95" width="100" height="50" rx="8" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <text x="330" y="118" text-anchor="middle" class="svg-node-title" style="font-size:11px;">Planning</text>
+        <text x="330" y="133" text-anchor="middle" class="svg-node-text" style="font-size:8px; fill:var(--text-dim);">Breakdown / Loops</text>
+
+        <!-- Tools -->
+        <rect x="280" y="165" width="100" height="50" rx="8" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <text x="330" y="188" text-anchor="middle" class="svg-node-title" style="font-size:11px;">Tools</text>
+        <text x="330" y="203" text-anchor="middle" class="svg-node-text" style="font-size:8px; fill:var(--text-dim);">APIs / Internet</text>
+
+        <!-- Execute Action -->
+        <rect x="400" y="95" width="80" height="50" rx="8" fill="rgba(6, 182, 212, 0.1)" stroke="var(--secondary)" stroke-width="1.5" />
+        <text x="440" y="125" text-anchor="middle" class="svg-node-title" style="font-size:11px; fill: var(--secondary);">Act</text>
+
+        <!-- Observe Result -->
+        <rect x="520" y="95" width="70" height="50" rx="8" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1.5" />
+        <text x="555" y="120" text-anchor="middle" class="svg-node-title" style="font-size:11px;">Observe</text>
+        <text x="555" y="135" text-anchor="middle" class="svg-node-text" style="font-size:8px; fill:var(--text-dim);">Check / Loop</text>
+      </svg>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Every AI Agent follows a simple cycle: It understands the goal, plans how to solve it, uses tools, observes the results, and decides what to do next. This cycle continues until the objective is achieved.
+  </aside>
+</section>
+
+<!-- Slide 5: The Agent Loop (Observe-Think-Plan-Act Cycle) -->
+<section data-section="Understanding Agents" id="slide-agent-loop">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Execution Pipeline</div>
+      <h2>The Agent Loop</h2>
+      <p>How an agent processes information and adapts dynamically in real-time.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left side: Explanation -->
+      <div class="split-left-pane" style="justify-content: center;">
+        <h3 style="margin-bottom: 1rem !important;">Continuous Adaptation</h3>
+        <p style="font-size: 1.1rem !important; line-height: 1.7 !important; margin-bottom: 1.5rem !important;">
+          Unlike static code that follows fixed logic, the agent loop executes actions, evaluates responses, and recalculates plans based on feedback.
+        </p>
+        <div style="background: rgba(6, 182, 212, 0.03); border: 1px dashed var(--secondary); padding: 1.2rem; border-radius: 8px;">
+          <p style="font-size: 0.95rem !important; margin: 0 !important; color: #FFFFFF;">
+            <strong>Why it matters:</strong> If a tool returns an error (e.g., flight sold out), the loop intercepts the failure, reasons on a fallback, and adapts.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right side: Circle Loop Graphic -->
+      <div class="split-right-pane" style="justify-content: center; align-items: center;">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 250px; width: 100%;">
+          <!-- Loop Circle -->
+          <circle cx="100" cy="100" r="70" stroke="rgba(255,255,255,0.05)" stroke-width="4" />
+          
+          <!-- Animated Ring -->
+          <circle cx="100" cy="100" r="70" stroke="var(--secondary)" stroke-width="4" stroke-dasharray="100 300" class="svg-animate-path" style="transform-origin: center; animation: floatElement 4s linear infinite;" />
+
+          <!-- Observe Node -->
+          <g class="svg-interactive-node activated">
+            <circle cx="100" cy="30" r="16" fill="var(--bg-color)" stroke="var(--primary)" stroke-width="2" />
+            <text x="100" y="34" text-anchor="middle" fill="#FFFFFF" font-size="8" font-family="var(--font-heading)" font-weight="700">Observe</text>
+          </g>
+          
+          <!-- Think Node -->
+          <g class="svg-interactive-node activated">
+            <circle cx="170" cy="100" r="16" fill="var(--bg-color)" stroke="var(--primary)" stroke-width="2" />
+            <text x="170" y="104" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="var(--font-heading)" font-weight="700">Think</text>
+          </g>
+
+          <!-- Plan Node -->
+          <g class="svg-interactive-node activated">
+            <circle cx="100" cy="170" r="16" fill="var(--bg-color)" stroke="var(--primary)" stroke-width="2" />
+            <text x="100" y="174" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="var(--font-heading)" font-weight="700">Plan</text>
+          </g>
+
+          <!-- Act Node -->
+          <g class="svg-interactive-node activated">
+            <circle cx="30" cy="100" r="16" fill="var(--bg-color)" stroke="var(--secondary)" stroke-width="2" style="filter: drop-shadow(0 0 5px var(--secondary-glow));" />
+            <text x="30" y="104" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="var(--font-heading)" font-weight="700">Act</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Unlike traditional software that executes fixed instructions, AI Agents constantly observe what happens after every action. If something changes, the plan changes too. This is one of the biggest differences between automation and intelligence.
+  </aside>
+</section>
+
+<!-- Slide 6: Vacation Planning Demo (Pipeline Layout) -->
+<section data-section="Understanding Agents" id="slide-vacation-demo">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Execution Example</div>
+      <h2>Example: Planning a Vacation</h2>
+    </div>
+
+    <!-- Vacation Pipeline Layout -->
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left side: Goal & Steps -->
+      <div class="split-left-pane" style="justify-content: center;">
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); padding: 1.2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+          <small style="color: var(--secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display:block; margin-bottom:0.3rem;">User Goal</small>
+          <p style="font-size: 1.2rem !important; color: #FFFFFF; font-weight: 600; margin:0 !important; font-style: italic;">
+            "Plan a 4-day vacation to Goa under ₹30,000."
+          </p>
+        </div>
+
+        <!-- Sequential Pipeline -->
+        <div style="display:flex; flex-direction:column; gap: 0.8rem; padding-left: 0.5rem;">
+          <div class="fragment" style="display:flex; gap: 12px; align-items:flex-start;">
+            <div style="width: 24px; height: 24px; border-radius:50%; background:var(--primary); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; margin-top:2px;">1</div>
+            <div>
+              <h4 style="font-size:0.95rem; color:#FFFFFF; margin-bottom:0.1rem !important;">Understand Objective</h4>
+              <p style="font-size:0.8rem !important; margin:0 !important; color:var(--text-muted);">Parses keywords: 4 days, destination Goa, budget 30K.</p>
+            </div>
+          </div>
+          
+          <div class="fragment" style="display:flex; gap: 12px; align-items:flex-start;">
+            <div style="width: 24px; height: 24px; border-radius:50%; background:var(--primary); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; margin-top:2px;">2</div>
+            <div>
+              <h4 style="font-size:0.95rem; color:#FFFFFF; margin-bottom:0.1rem !important;">Decompose Tasks</h4>
+              <p style="font-size:0.8rem !important; margin:0 !important; color:var(--text-muted);">Defines sub-goals: Flights, hotels, weather, and budgeting.</p>
+            </div>
+          </div>
+
+          <div class="fragment" style="display:flex; gap: 12px; align-items:flex-start;">
+            <div style="width: 24px; height: 24px; border-radius:50%; background:var(--primary); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; margin-top:2px;">3</div>
+            <div>
+              <h4 style="font-size:0.95rem; color:#FFFFFF; margin-bottom:0.1rem !important;">Execute Tool Queries</h4>
+              <p style="font-size:0.8rem !important; margin:0 !important; color:var(--text-muted);">Calls Flight API and scrapes hotel platforms.</p>
+            </div>
+          </div>
+
+          <div class="fragment" style="display:flex; gap: 12px; align-items:flex-start;">
+            <div style="width: 24px; height: 24px; border-radius:50%; background:var(--secondary); color:var(--bg-color); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; margin-top:2px;">4</div>
+            <div>
+              <h4 style="font-size:0.95rem; color:var(--secondary); margin-bottom:0.1rem !important;">Compile & Present Plan</h4>
+              <p style="font-size:0.8rem !important; margin:0 !important; color:#FFFFFF; font-weight:600;">Outputs completed booking drafts & day-by-day itinerary.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Decomposed visual tasks list -->
+      <div class="split-right-pane" style="justify-content: center;">
+        <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary); max-width: 400px; margin: 0 auto; width: 100%;">
+          <h3 style="font-size: 1.2rem; color: var(--secondary); margin-bottom: 1rem !important;">Decomposed Task List</h3>
+          <ul style="gap: 0.8rem; font-size: 0.9rem;">
+            <li class="fragment">✔ Find Flight options & filter prices</li>
+            <li class="fragment">✔ Scan Goa hotel directories & compare ratings</li>
+            <li class="fragment">✔ Check weather metrics for next weekend</li>
+            <li class="fragment">✔ Track running expense totals against budget limits</li>
+            <li class="fragment">✔ Compile comprehensive 4-day travel map</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Notice that the user never asked for flights separately. The agent inferred all the intermediate steps automatically. That ability to break a goal into smaller actions is what makes an AI Agent intelligent.
+  </aside>
+</section>
+
+<!-- Slide 7: Chatbot vs AI Agent (Comparison Cards) -->
+<section data-section="Understanding Agents" id="slide-chatbot-vs-agent">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Interaction Paradigm</div>
+      <h2>Chatbot vs AI Agent</h2>
+    </div>
+
+    <!-- Side-by-side cards layout -->
+    <div class="dashboard-grid grid-2 animated-element scaleIn delay-2">
+      <!-- Conversational Chatbot -->
+      <div class="presentation-card glass-panel">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--primary);">
+            <svg width="22" height="22"><use href="#icon-ai"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Conversational Chatbot</div>
+            <div class="card-subtitle">Reactive answers</div>
+          </div>
+        </div>
+        <div class="card-body" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <ul style="gap: 0.6rem; font-size: 0.9rem; margin-bottom: 1.5rem;">
+            <li class="danger">Responds once per user input</li>
+            <li class="danger">No autonomous path planning</li>
+            <li class="danger">Short-term session memory</li>
+            <li class="danger">Cannot interact with external APIs</li>
+            <li class="danger">Purely reactive (awaits user text)</li>
+          </ul>
+          
+          <!-- Chatbot Example Bubble -->
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); padding: 0.8rem 1.2rem; border-radius: 12px 12px 12px 0;">
+            <small style="color: var(--primary); font-weight:700; display:block; margin-bottom:0.2rem;">Chatbot Response</small>
+            <p style="font-size: 0.95rem !important; margin:0 !important; color:#FFFFFF; font-style:italic;">
+              "Here are the best restaurants in Goa. You will need to check their table availability on booking portals."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autonomous Agent -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary);">
+        <div class="card-header-row">
+          <div class="card-icon-wrapper" style="color: var(--secondary); background: rgba(6,182,212,0.1);">
+            <svg width="22" height="22"><use href="#icon-robot"/></svg>
+          </div>
+          <div>
+            <div class="card-title" style="color: var(--secondary);">Autonomous AI Agent</div>
+            <div class="card-subtitle" style="color: #FFFFFF;">Proactive outcomes</div>
+          </div>
+        </div>
+        <div class="card-body" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <ul style="gap: 0.6rem; font-size: 0.9rem; margin-bottom: 1.5rem;">
+            <li style="color:#FFFFFF;">Works iteratively until the goal is complete</li>
+            <li style="color:#FFFFFF;">Builds and refines structured plans</li>
+            <li style="color:#FFFFFF;">Retains long-term contextual memory</li>
+            <li style="color:#FFFFFF;">Reads and writes using external tools</li>
+            <li style="color:#FFFFFF;">Proactive (suggests and executes tasks)</li>
+          </ul>
+          
+          <!-- Agent Example Bubble -->
+          <div style="background: rgba(6, 182, 212, 0.05); border: 1px solid var(--secondary); padding: 0.8rem 1.2rem; border-radius: 12px 12px 12px 0;">
+            <small style="color: var(--secondary); font-weight:700; display:block; margin-bottom:0.2rem;">Agent Response & Action</small>
+            <p style="font-size: 0.95rem !important; margin:0 !important; color:#FFFFFF; font-weight:600;">
+              "I compared nearby restaurants, booked a table at 'Goan Spice' for next Friday at 7 PM, added it to your calendar, and shared details."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    This is perhaps the simplest way to distinguish the two. A chatbot answers. An agent accomplishes.
+  </aside>
+</section>
+
+<!-- Slide 8: The Four Pillars of Every AI Agent (4-Quadrant Infographic) -->
+<section data-section="Understanding Agents" id="slide-pillars">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Core Architecture</div>
+      <h2>The Four Pillars of Every AI Agent</h2>
+      <p>Every successful AI Agent depends on four integrated core capabilities.</p>
+    </div>
+
+    <!-- 2x2 Quadrant Grid -->
+    <div class="dashboard-grid grid-2 animated-element scaleIn delay-2" style="gap: 1.2rem; flex-grow:1;">
+      <!-- Pillar 1: Intelligence -->
+      <div class="presentation-card glass-panel" style="padding: 1.5rem; flex-direction:row; gap: 16px;">
+        <div class="card-icon-wrapper" style="color: var(--primary); flex-shrink:0;">
+          <svg width="22" height="22"><use href="#icon-brain"/></svg>
+        </div>
+        <div>
+          <h4 style="color:#FFFFFF; margin-bottom:0.3rem !important;">🧠 Intelligence</h4>
+          <p style="font-size: 0.85rem !important; margin:0 !important; line-height: 1.4 !important;">
+            Core reasoning, context evaluation, and decision-making powered by Large Language Models.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pillar 2: Planning -->
+      <div class="presentation-card glass-panel" style="padding: 1.5rem; flex-direction:row; gap: 16px;">
+        <div class="card-icon-wrapper" style="color: var(--primary); flex-shrink:0;">
+          <svg width="22" height="22"><use href="#icon-planning"/></svg>
+        </div>
+        <div>
+          <h4 style="color:#FFFFFF; margin-bottom:0.3rem !important;">🎯 Planning</h4>
+          <p style="font-size: 0.85rem !important; margin:0 !important; line-height: 1.4 !important;">
+            Decomposing complex goals into manageable steps, evaluating intermediate outcomes, and correcting errors.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pillar 3: Memory -->
+      <div class="presentation-card glass-panel" style="padding: 1.5rem; flex-direction:row; gap: 16px;">
+        <div class="card-icon-wrapper" style="color: var(--primary); flex-shrink:0;">
+          <svg width="22" height="22"><use href="#icon-memory"/></svg>
+        </div>
+        <div>
+          <h4 style="color:#FFFFFF; margin-bottom:0.3rem !important;">📝 Memory</h4>
+          <p style="font-size: 0.85rem !important; margin:0 !important; line-height: 1.4 !important;">
+            Retaining user preferences, task history, and past feedback logs over short-term and long-term sessions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pillar 4: Tools -->
+      <div class="presentation-card glass-panel" style="padding: 1.5rem; flex-direction:row; gap: 16px;">
+        <div class="card-icon-wrapper" style="color: var(--secondary); flex-shrink:0;">
+          <svg width="22" height="22"><use href="#icon-tools"/></svg>
+        </div>
+        <div>
+          <h4 style="color:var(--secondary); margin-bottom:0.3rem !important;">🛠️ Tools</h4>
+          <p style="font-size: 0.85rem !important; margin:0 !important; line-height: 1.4 !important;">
+            Connecting to external environments through API queries, database lookups, calculators, and system scripts.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    These four pillars will become the foundation for everything we build in the remainder of this workshop. Each of the next sections will explore one pillar in detail.
+  </aside>
+</section>
+
+<!-- Slide 9: Key Takeaways & Transition -->
+<section data-section="Understanding Agents" id="slide-part2-conclusion">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Summary Matrix</div>
+      <h2>Key Takeaways</h2>
+    </div>
+
+    <!-- Takeaways Grid -->
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Side: 6 Core Traits Grid -->
+      <div class="split-left-pane">
+        <h4 style="color: var(--secondary); margin-bottom: 1rem !important; font-family: var(--font-heading); font-size: 1.2rem; text-align: left;">
+          The Agentic Definition Matrix
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; flex-grow: 1;">
+          <!-- Trait 1 -->
+          <div class="presentation-card glass-panel" style="padding: 0.9rem 1.1rem; border-color: rgba(255,255,255,0.03); display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.3rem;">
+              <span style="font-size: 1.1rem;">🎯</span>
+              <strong style="color: #FFFFFF; font-size: 0.95rem; font-family: var(--font-heading);">Goal-Oriented</strong>
+            </div>
+            <p style="font-size: 0.78rem !important; line-height: 1.35 !important; color: var(--text-muted); margin: 0 !important; text-align: left;">
+              Strives to execute complete high-level user targets.
+            </p>
+          </div>
+          <!-- Trait 2 -->
+          <div class="presentation-card glass-panel" style="padding: 0.9rem 1.1rem; border-color: rgba(255,255,255,0.03); display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.3rem;">
+              <span style="font-size: 1.1rem;">⚡</span>
+              <strong style="color: #FFFFFF; font-size: 0.95rem; font-family: var(--font-heading);">Autonomous</strong>
+            </div>
+            <p style="font-size: 0.78rem !important; line-height: 1.35 !important; color: var(--text-muted); margin: 0 !important; text-align: left;">
+              Operates multi-step workflows without direct guidance.
+            </p>
+          </div>
+          <!-- Trait 3 -->
+          <div class="presentation-card glass-panel" style="padding: 0.9rem 1.1rem; border-color: rgba(255,255,255,0.03); display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.3rem;">
+              <span style="font-size: 1.1rem;">🔄</span>
+              <strong style="color: #FFFFFF; font-size: 0.95rem; font-family: var(--font-heading);">Adaptive</strong>
+            </div>
+            <p style="font-size: 0.78rem !important; line-height: 1.35 !important; color: var(--text-muted); margin: 0 !important; text-align: left;">
+              Shifts actions dynamically based on execution feedback.
+            </p>
+          </div>
+          <!-- Trait 4 -->
+          <div class="presentation-card glass-panel" style="padding: 0.9rem 1.1rem; border-color: rgba(255,255,255,0.03); display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.3rem;">
+              <span style="font-size: 1.1rem;">🛠️</span>
+              <strong style="color: #FFFFFF; font-size: 0.95rem; font-family: var(--font-heading);">Tool-Aware</strong>
+            </div>
+            <p style="font-size: 0.78rem !important; line-height: 1.35 !important; color: var(--text-muted); margin: 0 !important; text-align: left;">
+              Knows how and when to invoke external API services.
+            </p>
+          </div>
+          <!-- Trait 5 -->
+          <div class="presentation-card glass-panel" style="padding: 0.9rem 1.1rem; border-color: rgba(255,255,255,0.03); display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.3rem;">
+              <span style="font-size: 1.1rem;">🧠</span>
+              <strong style="color: #FFFFFF; font-size: 0.95rem; font-family: var(--font-heading);">Memory-Enabled</strong>
+            </div>
+            <p style="font-size: 0.78rem !important; line-height: 1.35 !important; color: var(--text-muted); margin: 0 !important; text-align: left;">
+              Retains history, user preferences, and status logs.
+            </p>
+          </div>
+          <!-- Trait 6 -->
+          <div class="presentation-card glass-panel" style="padding: 0.9rem 1.1rem; border-color: rgba(255,255,255,0.03); display: flex; flex-direction: column; justify-content: center; text-align: left;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.3rem;">
+              <span style="font-size: 1.1rem;">⚖️</span>
+              <strong style="color: #FFFFFF; font-size: 0.95rem; font-family: var(--font-heading);">Decision-Making</strong>
+            </div>
+            <p style="font-size: 0.78rem !important; line-height: 1.35 !important; color: var(--text-muted); margin: 0 !important; text-align: left;">
+              Resolves complex routing and logic paths independently.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Big Idea / Slogan Comparison Card -->
+      <div class="split-right-pane" style="justify-content: center; align-items: center;">
+        <div class="presentation-card glass-panel highlighted" style="border-color: rgba(6, 182, 212, 0.3); width: 100%; justify-content: space-between; padding: 1.8rem; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(6, 182, 212, 0.15); text-align: left; min-height: 300px;">
+          <!-- Bottom Badge -->
+          <div style="text-align: center; margin-bottom: 1rem;">
+            <div style="background: rgba(6, 182, 212, 0.05); padding: 0.4rem 1.2rem; border-radius: 30px; display: inline-block; border: 1px solid var(--secondary);">
+              <small style="color: var(--secondary); font-family: var(--font-heading); font-weight:700; text-transform:uppercase; letter-spacing: 0.05em;">The Paradigm Shift</small>
+            </div>
+          </div>
+          
+          <!-- Contrast Panels -->
+          <div style="display: flex; flex-direction: column; gap: 1.2rem; flex-grow: 1; justify-content: center;">
+            <!-- Chatbot Side -->
+            <div style="background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 12px; display: flex; align-items: center; gap: 16px; text-align: left;">
+              <div style="font-size: 2.2rem; filter: grayscale(100%); opacity: 0.6; flex-shrink: 0;">💬</div>
+              <div style="text-align: left;">
+                <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px;">Conversational Chatbot</div>
+                <h3 style="font-size: 1.25rem !important; color: var(--text-muted) !important; font-weight: 600 !important; margin: 0 !important; line-height: 1.3 !important; text-align: left;">
+                  Answers your questions.
+                </h3>
+              </div>
+            </div>
+            
+            <!-- Flow Arrow -->
+            <div style="text-align: center; color: var(--text-dim); font-size: 1.2rem; line-height: 1; margin: -0.4rem 0;">
+              ↓
+            </div>
+
+            <!-- Agent Side -->
+            <div style="background: rgba(6, 182, 212, 0.05); border: 1px solid var(--secondary); padding: 1rem; border-radius: 12px; display: flex; align-items: center; gap: 16px; box-shadow: 0 0 15px rgba(6, 182, 212, 0.1); text-align: left;">
+              <div style="font-size: 2.2rem; filter: drop-shadow(0 0 8px var(--secondary-glow)); flex-shrink: 0;">🤖</div>
+              <div style="text-align: left;">
+                <div style="font-size: 0.75rem; color: var(--secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px;">Intelligent AI Agent</div>
+                <h3 style="font-size: 1.4rem !important; color: #FFFFFF !important; font-weight: 800 !important; margin: 0 !important; line-height: 1.3 !important; text-shadow: 0 0 10px rgba(255, 255, 255, 0.2); text-align: left;">
+                  Works toward your goals.
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transition Capsule -->
+    <div class="key-takeaway-banner animated-element fadeInUp delay-4" style="margin-top: 1.5rem; background: linear-gradient(90deg, rgba(79,70,229,0.1) 0%, rgba(6,182,212,0.1) 100%);">
+      <span class="takeaway-badge" style="background: var(--highlight);">Next Module</span>
+      <p class="takeaway-text" style="font-size: 1rem; font-weight:500;">
+        Stateless vs Stateful: How do stateless applications compare to stateful systems, and why does memory change everything?
+      </p>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Now that we understand what an AI Agent is, the next question becomes: how do stateless applications compare to stateful systems, and why does memory change everything? That is the focus of the next module.
+  </aside>
+</section>

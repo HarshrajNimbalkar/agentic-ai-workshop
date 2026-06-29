@@ -1,0 +1,895 @@
+<!-- PART 5: HANDS-ON 2 - BUILDING A STATEFUL AI AGENT (60-75 Minutes) -->
+
+<!-- Slide 1: Title Slide (Hands-on 2) -->
+<section data-section="Hands-on 2" id="slide-part5-intro">
+  <div class="slide-content-wrapper" style="justify-content: center; text-align: center; position: relative;">
+    <div class="animated-element fadeInUp">
+      <div class="slide-subtitle" style="font-size: 1.4rem;">Hands-on 2</div>
+      <h1 style="font-size: 3.8rem !important; margin-bottom: 0.2em !important;">Stateful Career Coach</h1>
+      <h3 style="font-size: 2rem !important; color: #FFFFFF; font-weight: 500 !important; margin-bottom: 1.5em !important; background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Building a Stateful AI Agent with LangGraph Persistence
+      </h3>
+      <p style="font-size: 1.3rem !important; max-width: 800px; margin: 0 auto 2.5rem auto !important; color: var(--text-muted);">
+        Transform your Stateless Reviewer into an Adaptive Coach that remembers users across multiple interactions.
+      </p>
+    </div>
+
+    <!-- Info banner -->
+    <div class="animated-element fadeInUp delay-4" style="display:flex; justify-content:center; gap: 2rem; font-family:var(--font-heading); font-weight:600; font-size:1.1rem; color:#FFFFFF;">
+      <span style="border-right: 1px solid var(--card-border); padding-right: 2rem;">⏱ Duration: <strong>60-75 min</strong></span>
+      <span>💾 Core Concept: <strong>LangGraph Persistence & Memory</strong></span>
+    </div>
+  </div>
+
+  <aside class="notes">
+    In this second hands-on, we will evolve our stateless app into a career coach. We will learn how checkpointers, session management, and memory layers work in LangGraph.
+  </aside>
+</section>
+
+<!-- Slide: Stateful UI Perspective (Input & Output Mockup) -->
+<section data-section="Hands-on 2" id="slide-hands-on-2-ui-perspective">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">User Interface</div>
+      <h2>Stateful Coach UI Dashboard</h2>
+      <p>Streamlit interface showcasing how the session checkpointer maintains continuity across iterations.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Column: Input UI Controls -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between; padding: 1.2rem;">
+        <div>
+          <small style="color: var(--secondary); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.8rem;">Streamlit User Inputs</small>
+          
+          <!-- Session ID Input -->
+          <div style="margin-bottom: 0.8rem;">
+            <label style="color: #FFFFFF; font-size: 0.72rem; font-weight: 600; display: block; margin-bottom: 0.3rem;">Session / Thread ID</label>
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 0.4rem; border-radius: 6px; font-size: 0.72rem; color: var(--secondary); font-family: monospace;">dev-user-456</div>
+          </div>
+
+          <!-- Resume Text Area -->
+          <div style="margin-bottom: 0.8rem;">
+            <label style="color: #FFFFFF; font-size: 0.72rem; font-weight: 600; display: block; margin-bottom: 0.3rem;">Resume Text (v2 Upload)</label>
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 0.4rem; border-radius: 6px; font-size: 0.65rem; color: var(--text-muted); font-family: monospace; min-height: 50px; text-align: left; line-height: 1.3;">Naman Mukund - Platform Engineer
+Added: Kubernetes administration, Helm charts, Docker containers...</div>
+          </div>
+
+          <!-- Chat Input -->
+          <div>
+            <label style="color: #FFFFFF; font-size: 0.72rem; font-weight: 600; display: block; margin-bottom: 0.3rem;">Ask Follow-up Question</label>
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 0.4rem; border-radius: 6px; font-size: 0.72rem; color: #FFFFFF; text-align: left; font-family: var(--font-body);">How do I improve my Kubernetes skills?</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+          <div style="background: var(--primary); color: #FFFFFF; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center;">Consult Career Coach</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Stateful Output Dashboard -->
+      <div class="presentation-card glass-panel highlighted" style="justify-content: space-between; padding: 1.2rem; border-color: var(--secondary);">
+        <div>
+          <small style="color: var(--secondary); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.8rem;">Stateful Output & Memory Recall</small>
+          
+          <!-- Memory State Badges -->
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.8rem;">
+            <div style="background: rgba(16,185,129,0.15); border: 1px solid var(--success); color: #FFFFFF; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.65rem; font-weight: 700;">
+              ATS Score: 84 <span style="color: var(--success); font-weight: 800;">(+12 v1)</span>
+            </div>
+            <div style="background: rgba(6,182,212,0.15); border: 1px solid var(--secondary); color: #FFFFFF; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.65rem;">
+              Goal: Staff Engineer
+            </div>
+          </div>
+
+          <!-- Chat dialogue -->
+          <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); padding: 0.6rem; border-radius: 8px; font-size: 0.72rem; line-height: 1.45; text-align: left;">
+            <p style="margin-bottom: 0.5rem !important;"><strong style="color: var(--secondary);">User:</strong> How do I improve my Kubernetes skills?</p>
+            <p style="margin: 0 !important;"><strong style="color: var(--success);">Coach:</strong> I see that you successfully added Docker and containerization since your last review (ATS was 72). To further advance toward your goal of <strong>Staff Engineer</strong>, I recommend focusing on Helm and cluster scheduling next.</p>
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.68rem; color: var(--secondary); font-weight: 700;">Checkpointer Memory Active</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    In this slide, we see the user experience: they upload a second resume version under the same Session ID, and the coach recalls the past score of 72 to formulate a personalized learning recommendation.
+  </aside>
+</section>
+
+<!-- Slide 2: What Will Change (Evolution) -->
+<section data-section="Hands-on 2" id="slide-hands-on-2-overview">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Architecture Evolution</div>
+      <h2>What Will Change?</h2>
+      <p>The core LLM remains identical. We are upgrading the context routing to support persistent memory layers.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Stateless Architecture -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between;">
+        <div>
+          <h4 style="color: var(--secondary); margin-bottom: 0.5rem !important;">Stateless Flow (Before)</h4>
+          <p style="font-size: 0.8rem !important; color: var(--text-muted); margin-bottom: 1.2rem !important;">Memory is destroyed immediately after execution completes.</p>
+          
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 1rem;">
+            <div style="background: rgba(255,255,255,0.05); padding: 0.4rem 1.2rem; border-radius: 6px; border: 1px solid var(--card-border); font-weight: 600; font-size: 0.8rem;">User Input</div>
+            <div style="color: var(--secondary); font-size: 0.9rem;">↓</div>
+            <div style="background: rgba(255,255,255,0.05); padding: 0.4rem 1.2rem; border-radius: 6px; border: 1px solid var(--card-border); font-weight: 600; font-size: 0.8rem;">Resume Text</div>
+            <div style="color: var(--secondary); font-size: 0.9rem;">↓</div>
+            <div style="background: rgba(79,70,229,0.15); padding: 0.4rem 1.2rem; border-radius: 6px; border: 1px solid var(--primary); font-weight: 600; font-size: 0.8rem; color: #FFFFFF;">LangGraph Reviewer</div>
+            <div style="color: var(--secondary); font-size: 0.9rem;">↓</div>
+            <div style="background: rgba(6,182,212,0.15); padding: 0.4rem 1.2rem; border-radius: 6px; border: 1px solid var(--secondary); font-weight: 600; font-size: 0.8rem; color: #FFFFFF;">Stateless ATS Review</div>
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.7rem; color: var(--text-dim); text-align: center;">One-shot execution</div>
+      </div>
+
+      <!-- Right: Stateful Architecture -->
+      <div class="presentation-card glass-panel highlighted" style="justify-content: space-between;">
+        <div>
+          <h4 style="color: var(--secondary); margin-bottom: 0.3rem !important;">Stateful Flow (After)</h4>
+          <p style="font-size: 0.75rem !important; color: var(--text-muted); margin-bottom: 0.8rem !important;">Each step in the graph has a purpose — the agent remembers, thinks, then learns.</p>
+
+          <div style="display: flex; flex-direction: column; gap: 0; margin-top: 0.3rem;">
+
+            <!-- Step 1 -->
+            <div style="display: flex; align-items: stretch; gap: 0.6rem;">
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="background: var(--highlight); color: #000; font-size: 0.6rem; font-weight: 800; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+                <div style="width: 1px; background: var(--card-border); flex: 1; margin: 2px 0;"></div>
+              </div>
+              <div style="flex: 1; padding-bottom: 0.5rem;">
+                <div style="background: rgba(255,255,255,0.05); padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid var(--card-border); font-size: 0.72rem; font-weight: 600; color: #FFFFFF;">User + Session ID</div>
+                <div style="font-size: 0.62rem; color: var(--text-dim); margin-top: 0.2rem; padding-left: 0.2rem;">e.g. <code style="color: var(--secondary);">"thread_id": "user_123"</code> — identifies who is talking</div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div style="display: flex; align-items: stretch; gap: 0.6rem;">
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="background: var(--highlight); color: #000; font-size: 0.6rem; font-weight: 800; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+                <div style="width: 1px; background: var(--card-border); flex: 1; margin: 2px 0;"></div>
+              </div>
+              <div style="flex: 1; padding-bottom: 0.5rem;">
+                <div style="background: rgba(245,158,11,0.1); padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid var(--highlight); font-size: 0.72rem; color: #FFFFFF;">Checkpointer / Session Manager</div>
+                <div style="font-size: 0.62rem; color: var(--text-dim); margin-top: 0.2rem; padding-left: 0.2rem;">Looks up the thread_id in memory — finds this user's past data</div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div style="display: flex; align-items: stretch; gap: 0.6rem;">
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="background: var(--success); color: #000; font-size: 0.6rem; font-weight: 800; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+                <div style="width: 1px; background: var(--card-border); flex: 1; margin: 2px 0;"></div>
+              </div>
+              <div style="flex: 1; padding-bottom: 0.5rem;">
+                <div style="background: rgba(16,185,129,0.1); padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid var(--success); font-size: 0.72rem; color: #FFFFFF;">Load Memory Node</div>
+                <div style="font-size: 0.62rem; color: var(--text-dim); margin-top: 0.2rem; padding-left: 0.2rem;">Fetches prior ATS score, career goal &amp; past conversations from state</div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div style="display: flex; align-items: stretch; gap: 0.6rem;">
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="background: var(--primary); color: #FFF; font-size: 0.6rem; font-weight: 800; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">4</div>
+                <div style="width: 1px; background: var(--card-border); flex: 1; margin: 2px 0;"></div>
+              </div>
+              <div style="flex: 1; padding-bottom: 0.5rem;">
+                <div style="background: rgba(79,70,229,0.15); padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid var(--primary); font-size: 0.72rem; color: #FFFFFF; font-weight: 600;">LLM Review Node &larr; Augmented Prompt</div>
+                <div style="font-size: 0.62rem; color: var(--text-dim); margin-top: 0.2rem; padding-left: 0.2rem;">History + new resume sent together — LLM sees the full picture</div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div style="display: flex; align-items: stretch; gap: 0.6rem;">
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="background: var(--success); color: #000; font-size: 0.6rem; font-weight: 800; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">5</div>
+                <div style="width: 1px; background: none; flex: 1;"></div>
+              </div>
+              <div style="flex: 1;">
+                <div style="background: rgba(16,185,129,0.1); padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid var(--success); font-size: 0.72rem; color: #FFFFFF;">Update Memory Node &rarr; Save to Checkpointer</div>
+                <div style="font-size: 0.62rem; color: var(--text-dim); margin-top: 0.2rem; padding-left: 0.2rem;">New score, skills &amp; chat appended — ready for the user's next visit</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.7rem; color: var(--secondary); font-weight: 700; text-align: center;">Continuous feedback loop — gets smarter every session</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Notice that the LLM engine itself does not change. We are adding wrapping infrastructure: a session manager, database checkpointer, memory retrieval, and memory update logic.
+  </aside>
+</section>
+
+<!-- Slide 3: Step 1 - Session Management -->
+<section data-section="Hands-on 2" id="slide-step1-session">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 1</div>
+      <h2>Add Session Management</h2>
+      <p>Give each user a unique identity so the agent knows whose memory to load — it's just one extra line of code.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Panel: Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Update the graph invocation in the application to accept a configuration dictionary.
+Pass a unique session identity parameter:
+config = {
+    'configurable': {
+        'thread_id': 'session_user_001'
+    }
+}
+Run the app using graph.invoke(input, config)."</div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Simplified Explanation -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+
+            <!-- Analogy -->
+            <div style="background: rgba(245,158,11,0.08); border: 1px solid var(--highlight); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 0.6rem;">
+              <span style="font-size: 1.4rem; flex-shrink: 0;">🏨</span>
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.2rem;">Think of it like a hotel key card</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.4;">Every guest gets a unique room key. When you swipe it, the hotel knows exactly who you are. <code style="color: var(--secondary);">thread_id</code> is that key — it tells LangGraph <strong>whose memory to load.</strong></div>
+              </div>
+            </div>
+
+            <!-- Without vs With -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.7rem;">
+              <div style="background: rgba(239,68,68,0.06); border: 1px solid var(--danger); border-radius: 6px; padding: 0.5rem 0.6rem;">
+                <div style="font-size: 0.68rem; font-weight: 700; color: var(--danger); margin-bottom: 0.3rem;">&#10060; Without Session ID</div>
+                <div style="font-size: 0.68rem; color: var(--text-muted); line-height: 1.4;">Every request looks like a brand new user. No memory. Like a hotel that forgets you every visit.</div>
+              </div>
+              <div style="background: rgba(16,185,129,0.06); border: 1px solid var(--success); border-radius: 6px; padding: 0.5rem 0.6rem;">
+                <div style="font-size: 0.68rem; font-weight: 700; color: var(--success); margin-bottom: 0.3rem;">&#10003; With Session ID</div>
+                <div style="font-size: 0.68rem; color: var(--text-muted); line-height: 1.4;">The graph loads your past data automatically before doing any work.</div>
+              </div>
+            </div>
+
+            <!-- Before/After code -->
+            <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--card-border); border-radius: 6px; padding: 0.5rem 0.7rem;">
+              <div style="font-size: 0.68rem; color: var(--secondary); font-weight: 700; margin-bottom: 0.4rem;">One extra line — that's all:</div>
+              <div style="font-family: monospace; font-size: 0.65rem; color: var(--text-muted); line-height: 1.7;">
+                <span style="color: var(--text-dim)"># Before (stateless)</span><br>
+                app.invoke({"resume": text})<br>
+                <br>
+                <span style="color: var(--success)"># After (stateful)</span><br>
+                config = {"configurable": {"thread_id": <span style="color: var(--secondary);">&quot;user_123&quot;</span>}}<br>
+                app.invoke({"resume": text}, <span style="color: var(--secondary);">config=config</span>)
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Emphasise: this is ONE extra line of code. The thread_id is the key that unlocks the entire memory system. Ask the class: what would you use as a thread_id in a real app? (Answer: user email, user ID from a database, etc.)
+  </aside>
+</section>
+
+<!-- Slide 4: Step 2 - LangGraph Persistence -->
+<section data-section="Hands-on 2" id="slide-step2-persistence">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 2</div>
+      <h2>Introduce LangGraph Persistence</h2>
+      <p>Make your graph remember what happened — so users can pick up exactly where they left off.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Panel: Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Import MemorySaver from langgraph.checkpoint.memory.
+Initialize checkpointer = MemorySaver().
+Compile the state machine passing the checkpointer parameter:
+app = builder.compile(checkpointer=checkpointer).
+This enables automatic database serialization of active states."</div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Simplified -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+
+            <!-- Analogy -->
+            <div style="background: rgba(79,70,229,0.08); border: 1px solid var(--primary); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 0.6rem;">
+              <span style="font-size: 1.4rem; flex-shrink: 0;">🎮</span>
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.2rem;">Think of it like a save file in a video game</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.4;">Without saving, if you close the game you lose all progress. <strong>MemorySaver</strong> is LangGraph's save button — after every node, it automatically saves the entire state so you can resume anytime.</div>
+              </div>
+            </div>
+
+            <!-- What MemorySaver does: 3 steps -->
+            <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.7rem;">
+              <div style="font-size: 0.68rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.1rem;">What MemorySaver does automatically:</div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="background: var(--success); border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 800; color: #000; flex-shrink: 0;">1</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Node finishes running → <strong style="color:#FFFFFF;">saves entire state to memory</strong></div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="background: var(--primary); border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 800; color: #FFF; flex-shrink: 0;">2</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">User returns → <strong style="color:#FFFFFF;">loads their last saved state</strong> by thread_id</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="background: var(--secondary); border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 800; color: #000; flex-shrink: 0;">3</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Graph runs again → <strong style="color:#FFFFFF;">continues from where they left off</strong></div>
+              </div>
+            </div>
+
+            <!-- Before/After compile -->
+            <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--card-border); border-radius: 6px; padding: 0.5rem 0.7rem;">
+              <div style="font-size: 0.68rem; color: var(--secondary); font-weight: 700; margin-bottom: 0.4rem;">One change to graph.py:</div>
+              <div style="font-family: monospace; font-size: 0.65rem; color: var(--text-muted); line-height: 1.7;">
+                <span style="color: var(--text-dim)"># Before</span><br>
+                app = builder.compile()<br>
+                <br>
+                <span style="color: var(--success)"># After — memory now enabled</span><br>
+                from langgraph.checkpoint.memory import <span style="color: var(--secondary);">MemorySaver</span><br>
+                app = builder.compile(<span style="color: var(--secondary);">checkpointer=MemorySaver()</span>)
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    MemorySaver stores state in RAM — perfect for workshops. In production you'd swap it for SqliteSaver or PostgresSaver. The agent code stays identical, only the storage backend changes.
+  </aside>
+</section>
+
+<!-- Slide 5: Step 3 - Add Conversation Memory -->
+<section data-section="Hands-on 2" id="slide-step3-state-update">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 3</div>
+      <h2>Add Conversation Memory</h2>
+      <p>Upgrade the state from a simple form to a full user profile — so the agent can remember everything about someone.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Panel: Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Modify state.py.
+Define CareerCoachState(TypedDict):
+  resume: str
+  review: str
+  ats_score: int
+  career_goal: str
+  known_skills: list[str]
+  interview_feedback: list[str]
+  conversation_history: list[dict]
+  learning_plan: list[str]
+This represents the graph state memory schema."</div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Simplified -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+
+            <!-- Analogy -->
+            <div style="background: rgba(6,182,212,0.08); border: 1px solid var(--secondary); border-radius: 8px; padding: 0.55rem 0.8rem; margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem;">
+              <span style="font-size: 1.3rem; flex-shrink: 0;">🪪</span>
+              <div>
+                <div style="font-size: 0.76rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.15rem;">Think of it as a player profile card</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.4;">Instead of storing just the current resume, we now store everything about the user — their goals, skills, chat history, and progress over time.</div>
+              </div>
+            </div>
+
+            <!-- Field breakdown -->
+            <div style="font-size: 0.65rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.4rem;">What each field stores:</div>
+            <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+
+              <div style="display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--secondary); font-size: 0.62rem; flex-shrink: 0; min-width: 130px;">resume / review</code>
+                <span style="font-size: 0.66rem; color: var(--text-muted);">The current resume text &amp; the AI's latest feedback</span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--highlight); font-size: 0.62rem; flex-shrink: 0; min-width: 130px;">ats_score</code>
+                <span style="font-size: 0.66rem; color: var(--text-muted);">Latest score — so next visit we can show improvement e.g. <em>72 → 84</em></span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--primary); font-size: 0.62rem; flex-shrink: 0; min-width: 130px;">career_goal</code>
+                <span style="font-size: 0.66rem; color: var(--text-muted);">What the user wants to become — e.g. <em>"Staff Engineer"</em></span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--success); font-size: 0.62rem; flex-shrink: 0; min-width: 130px;">known_skills</code>
+                <span style="font-size: 0.66rem; color: var(--text-muted);">Skills detected so far — e.g. <em>["Python", "Docker"]</em></span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--secondary); font-size: 0.62rem; flex-shrink: 0; min-width: 130px;">conversation_history</code>
+                <span style="font-size: 0.66rem; color: var(--text-muted);">Full chat log — every question &amp; answer saved</span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--primary); font-size: 0.62rem; flex-shrink: 0; min-width: 130px;">learning_plan</code>
+                <span style="font-size: 0.66rem; color: var(--text-muted);">Personalised next steps generated by the coach</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Ask the class: "Which of these fields exists in the stateless ResumeState?" Answer: only resume and ats_score. Everything else is new — and that's what makes it a "career coach" instead of just a reviewer.
+  </aside>
+</section>
+
+<!-- Slide 6: Step 4 - Introduce Memory Layers -->
+<section data-section="Hands-on 2" id="slide-step4-memory-layers">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 4</div>
+      <h2>Introduce Memory Layers</h2>
+      <p>Not all memory is the same — we split it into 3 buckets so the agent always knows what kind of information it's working with.</p>
+    </div>
+
+    <div class="dashboard-grid grid-3 animated-element scaleIn delay-2" style="font-size: 0.75rem; gap: 1rem;">
+      <!-- Layer 1 -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between; padding: 1rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+            <span style="font-size: 1.5rem;">💬</span>
+            <div>
+              <span style="color: var(--secondary); font-weight: 800; font-size: 0.65rem; display: block;">LAYER 1</span>
+              <h4 style="font-size: 0.95rem !important; color:#FFFFFF; margin: 0 !important;">Chat History</h4>
+            </div>
+          </div>
+          <p style="font-size: 0.73rem !important; color: var(--text-muted); line-height: 1.4; margin-bottom: 0.5rem !important;">Every message the user and agent have exchanged. Like a <strong style="color:#FFFFFF;">WhatsApp thread</strong> — scroll up to see everything that was said.</p>
+          <div style="background: rgba(0,0,0,0.2); padding: 0.4rem; border-radius: 6px; font-size: 0.63rem; color: var(--secondary); border: 1px solid var(--card-border);">
+            User: "How is my resume?"<br>
+            Agent: "Your ATS score is 72..."<br>
+            User: "What should I fix first?"
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.3rem; font-size: 0.63rem; color: var(--text-dim);">Short-term — the current conversation</div>
+      </div>
+
+      <!-- Layer 2 -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between; padding: 1rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+            <span style="font-size: 1.5rem;">🪪</span>
+            <div>
+              <span style="color: var(--primary); font-weight: 800; font-size: 0.65rem; display: block;">LAYER 2</span>
+              <h4 style="font-size: 0.95rem !important; color:#FFFFFF; margin: 0 !important;">User Profile</h4>
+            </div>
+          </div>
+          <p style="font-size: 0.73rem !important; color: var(--text-muted); line-height: 1.4; margin-bottom: 0.5rem !important;">Who the user is and what they want. Like a <strong style="color:#FFFFFF;">LinkedIn profile</strong> — their goal, preferred roles, and background. Rarely changes.</p>
+          <div style="background: rgba(0,0,0,0.2); padding: 0.4rem; border-radius: 6px; font-size: 0.63rem; color: var(--primary); border: 1px solid var(--card-border);">
+            Name: Naman Mukund<br>
+            Goal: Staff Engineer<br>
+            Preferred roles: Architect, Platform Eng
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.3rem; font-size: 0.63rem; color: var(--text-dim);">Long-term — stable info that rarely changes</div>
+      </div>
+
+      <!-- Layer 3 -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary); justify-content: space-between; padding: 1rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+            <span style="font-size: 1.5rem;">📈</span>
+            <div>
+              <span style="color: var(--secondary); font-weight: 800; font-size: 0.65rem; display: block;">LAYER 3</span>
+              <h4 style="font-size: 0.95rem !important; color:#FFFFFF; margin: 0 !important;">Progress Tracker</h4>
+            </div>
+          </div>
+          <p style="font-size: 0.73rem !important; color: var(--text-muted); line-height: 1.4; margin-bottom: 0.5rem !important;">How far the user has come. Like a <strong style="color:#FFFFFF;">school report card</strong> — scores, skills learned, and tasks completed over time.</p>
+          <div style="background: rgba(0,0,0,0.2); padding: 0.4rem; border-radius: 6px; font-size: 0.63rem; color: var(--secondary); border: 1px solid var(--card-border);">
+            Skills learned: Docker, Kubernetes<br>
+            ATS score history: 65 → 78 → 85<br>
+            Interviews completed: 2
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.3rem; font-size: 0.63rem; color: var(--secondary); font-weight: 700;">Growth over time — gets richer each visit</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Ask: "Why split memory into 3 layers?" Because each type changes at a different rate. Chat history changes every message. Profile changes every few weeks. Progress changes every session. Separating them keeps the agent smart and efficient.
+  </aside>
+</section>
+
+<!-- Slide 7: Step 5 - Retrieve Memory -->
+<section data-section="Hands-on 2" id="slide-step5-retrieve">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 5</div>
+      <h2>Retrieve Memory</h2>
+      <p>Before the LLM sees anything, we brief it with everything it needs to know about the user — like giving a doctor your medical history before the appointment.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Panel: Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Write a loader function load_memory(state: CareerCoachState).
+This function should fetch the historic ats_score, career_goal, and conversation_history from the state checkpoint database, formatting them as context for the prompt."</div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Simplified -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+
+            <!-- Analogy -->
+            <div style="background: rgba(16,185,129,0.08); border: 1px solid var(--success); border-radius: 8px; padding: 0.55rem 0.8rem; margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem;">
+              <span style="font-size: 1.3rem; flex-shrink: 0;">👨‍⚕️</span>
+              <div>
+                <div style="font-size: 0.76rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.15rem;">Like a doctor reading your history before the appointment</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.4;">Without it, the doctor asks the same questions every visit. With it, they say <em>"I see your cholesterol was high last month..."</em> The LLM does the same when it gets the user's memory first.</div>
+              </div>
+            </div>
+
+            <!-- What load_memory does -->
+            <div style="font-size: 0.65rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.4rem;">What load_memory() does before each LLM call:</div>
+            <div style="display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.7rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="background: var(--success); border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 800; color: #000; flex-shrink: 0;">1</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Reads <strong style="color:#FFFFFF;">past ATS score</strong> from state — e.g. <em style="color: var(--secondary);">72</em></div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="background: var(--primary); border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 800; color: #FFF; flex-shrink: 0;">2</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Reads <strong style="color:#FFFFFF;">career goal</strong> — e.g. <em style="color: var(--secondary);">"Staff Engineer"</em></div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="background: var(--secondary); border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 800; color: #000; flex-shrink: 0;">3</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Combines it all into a <strong style="color:#FFFFFF;">richer prompt</strong> sent to the LLM</div>
+              </div>
+            </div>
+
+            <!-- Before vs After LLM input -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;">
+              <div style="background: rgba(239,68,68,0.06); border: 1px solid var(--danger); border-radius: 6px; padding: 0.45rem 0.5rem;">
+                <div style="font-size: 0.63rem; font-weight: 700; color: var(--danger); margin-bottom: 0.2rem;">&#10060; Without memory</div>
+                <div style="font-size: 0.62rem; color: var(--text-muted); font-style: italic; line-height: 1.4;">&quot;Review this resume.&quot;</div>
+              </div>
+              <div style="background: rgba(16,185,129,0.06); border: 1px solid var(--success); border-radius: 6px; padding: 0.45rem 0.5rem;">
+                <div style="font-size: 0.63rem; font-weight: 700; color: var(--success); margin-bottom: 0.2rem;">&#10003; With memory</div>
+                <div style="font-size: 0.62rem; color: var(--text-muted); font-style: italic; line-height: 1.4;">&quot;User scored 72 last week. Goal: Staff Engineer. Review their updated resume and highlight what improved.&quot;</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    The load_memory node doesn't call any LLM. It's pure Python — read from state, format a string, return it. The magic is that this context string gets injected into the system prompt before the LLM sees the resume.
+  </aside>
+</section>
+
+<!-- Slide 8: Step 6 - Update Memory -->
+<section data-section="Hands-on 2" id="slide-step6-update">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 6</div>
+      <h2>Update Memory</h2>
+      <p>After the LLM gives its answer, save everything learned back to memory — so the next session is smarter than the last.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Panel: Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Write a save function update_memory(state: CareerCoachState).
+The function should parse the LLM's response, identify new skills, record the latest ATS score, append the exchange to conversation_history, and return state updates to update the checkpointer store."</div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Simplified -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+
+            <!-- Analogy -->
+            <div style="background: rgba(245,158,11,0.08); border: 1px solid var(--highlight); border-radius: 8px; padding: 0.55rem 0.8rem; margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem;">
+              <span style="font-size: 1.3rem; flex-shrink: 0;">📓</span>
+              <div>
+                <div style="font-size: 0.76rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.15rem;">Like writing in a journal after every session</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.4;">The doctor sees you, then updates your medical file. <strong>update_memory</strong> does the same — after every review, it writes the new score, skills, and chat back to the state so it's ready for next time.</div>
+              </div>
+            </div>
+
+            <!-- What gets saved -->
+            <div style="font-size: 0.65rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.4rem;">What update_memory() saves after each run:</div>
+            <div style="display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.7rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <span style="font-size: 0.9rem;">&#127942;</span>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Latest <strong style="color:#FFFFFF;">ATS score</strong> — e.g. overwrites 72 with <em style="color: var(--success);">84</em></div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <span style="font-size: 0.9rem;">🛠️</span>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">New <strong style="color:#FFFFFF;">skills detected</strong> — e.g. appends <em style="color: var(--secondary);">"Kubernetes"</em> to known_skills</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <span style="font-size: 0.9rem;">💬</span>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Current exchange <strong style="color:#FFFFFF;">appended to chat log</strong> — full history grows each visit</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <span style="font-size: 0.9rem;">📅</span>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Updated <strong style="color:#FFFFFF;">learning plan</strong> — next steps tailored to current level</div>
+              </div>
+            </div>
+
+            <!-- Before / After state -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;">
+              <div style="background: rgba(239,68,68,0.04); border: 1px solid var(--danger); border-radius: 6px; padding: 0.4rem 0.5rem;">
+                <div style="font-size: 0.62rem; font-weight: 700; color: var(--danger); margin-bottom: 0.2rem;">Before this run</div>
+                <div style="font-size: 0.61rem; color: var(--text-muted); line-height: 1.5;">ats_score: 72<br>known_skills: ["Python"]<br>history: 1 message</div>
+              </div>
+              <div style="background: rgba(16,185,129,0.04); border: 1px solid var(--success); border-radius: 6px; padding: 0.4rem 0.5rem;">
+                <div style="font-size: 0.62rem; font-weight: 700; color: var(--success); margin-bottom: 0.2rem;">After this run</div>
+                <div style="font-size: 0.61rem; color: var(--text-muted); line-height: 1.5;">ats_score: <span style="color: var(--success);">84</span><br>known_skills: ["Python", <span style="color: var(--success);">&quot;K8s&quot;</span>]<br>history: <span style="color: var(--success);">3 messages</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Key insight: update_memory also doesn't call an LLM. It just reads the LLM's output from state and writes the parsed results back. Together, load_memory and update_memory form the memory sandwich around every LLM call.
+  </aside>
+</section>
+
+<!-- Slide 9: Step 7 - Personalized Responses -->
+<section data-section="Hands-on 2" id="slide-step7-responses">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 7</div>
+      <h2>Add Personalized Responses</h2>
+      <p>Compare outputs from stateless and stateful runs to show students how persistence enhances contextual depth.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Stateless Run -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between;">
+        <div>
+          <span style="color: var(--danger); font-weight: 800; font-size: 0.7rem;">STATELESS RUN</span>
+          <h4 style="color:#FFFFFF; margin-top: 0.2rem; font-size: 1.1rem !important;">Generic Output</h4>
+          <p style="font-size: 0.8rem !important; color: var(--text-muted); line-height: 1.4; margin-top: 0.4rem;">
+            "Your ATS score is 84. You have experience in Python and Flask."
+          </p>
+          <div style="margin-top: 0.8rem; background: rgba(239,68,68,0.05); padding: 0.5rem; border-radius: 6px; border: 1px solid var(--danger); font-size: 0.72rem; color: var(--text-muted); text-align: left;">
+            ❌ Doesn't know if this is the first or tenth resume version.
+            <br>❌ Cannot track progress over time.
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--text-dim);">No Historical Context</div>
+      </div>
+
+      <!-- Right: Stateful Run -->
+      <div class="presentation-card glass-panel highlighted" style="border-color: var(--secondary); justify-content: space-between;">
+        <div>
+          <span style="color: var(--secondary); font-weight: 800; font-size: 0.7rem;">STATEFUL RUN</span>
+          <h4 style="color:#FFFFFF; margin-top: 0.2rem; font-size: 1.1rem !important;">Personalized Output</h4>
+          <p style="font-size: 0.8rem !important; color: var(--text-muted); line-height: 1.4; margin-top: 0.4rem;">
+            "Last week your ATS score was 72. This week it is 84. The biggest improvement is your Kubernetes experience. Next I recommend improving System Design."
+          </p>
+          <div style="margin-top: 0.8rem; background: rgba(16,185,129,0.05); padding: 0.5rem; border-radius: 6px; border: 1px solid var(--success); font-size: 0.72rem; color: var(--text-muted); text-align: left;">
+            ✅ Recognizes historical attempts and scores.
+            ✅ Congratulates users on skill enhancements.
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--secondary); font-weight: 700;">Context-Driven Context</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Ask the class: What changed here? Did we update the model? No. Did we change the prompt structure? No. Only the available context changed!
+  </aside>
+</section>
+
+<!-- Slide 10: Step 8 - Upgrade the Graph -->
+<section data-section="Hands-on 2" id="slide-step8-graph-upgrade">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 8</div>
+      <h2>Upgrade the Graph Topology</h2>
+      <p>Modify graph construction to connect the memory load/update nodes around the core LLM execution node.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left: Stateless Graph -->
+      <div class="presentation-card glass-panel" style="justify-content: space-between; padding: 1rem;">
+        <div>
+          <h4 style="color: var(--secondary); margin-bottom: 0.3rem !important; font-size: 1rem !important;">Stateless Graph (Before)</h4>
+          <div style="display: flex; align-items: center; justify-content: center; min-height: 140px;">
+            <svg viewBox="0 0 240 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%;">
+              <circle cx="30" cy="30" r="16" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="30" y="33" text-anchor="middle" font-size="7" fill="#FFFFFF" font-weight="700">START</text>
+              
+              <path d="M46 30 H80 M75 27 L80 30 L75 33" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+              
+              <rect x="80" y="15" width="80" height="30" rx="4" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.5" />
+              <text x="120" y="34" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="700">Review Resume</text>
+              
+              <path d="M160 30 H194 M189 27 L194 30 L189 33" stroke="var(--primary)" stroke-width="1.5" fill="var(--primary)" />
+              
+              <circle cx="210" cy="30" r="16" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="210" y="33" text-anchor="middle" font-size="7" fill="#FFFFFF" font-weight="700">END</text>
+            </svg>
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--text-dim); text-align: center;">Single Node Path</div>
+      </div>
+
+      <!-- Right: Stateful Graph -->
+      <div class="presentation-card glass-panel highlighted" style="justify-content: space-between; padding: 1rem;">
+        <div>
+          <h4 style="color: var(--secondary); margin-bottom: 0.3rem !important; font-size: 1rem !important;">Stateful Graph (After)</h4>
+          <div style="display: flex; align-items: center; justify-content: center; min-height: 140px;">
+            <svg viewBox="0 0 340 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%;">
+              <circle cx="25" cy="40" r="15" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.2" />
+              <text x="25" y="42" text-anchor="middle" font-size="6" fill="#FFFFFF" font-weight="700">START</text>
+              
+              <path d="M40 40 H55 M50 37 L55 40 L50 43" stroke="var(--primary)" stroke-width="1.2" />
+              
+              <rect x="55" y="25" width="70" height="30" rx="3" fill="rgba(16,185,129,0.05)" stroke="var(--success)" stroke-width="1.2" />
+              <text x="90" y="42" text-anchor="middle" font-size="7" fill="#FFFFFF">Load Memory</text>
+              
+              <path d="M125 40 H140 M135 37 L140 40 L135 43" stroke="var(--primary)" stroke-width="1.2" />
+              
+              <rect x="140" y="25" width="75" height="30" rx="3" fill="rgba(6,182,212,0.05)" stroke="var(--secondary)" stroke-width="1.2" />
+              <text x="177" y="42" text-anchor="middle" font-size="7" fill="#FFFFFF" font-weight="700">Review Resume</text>
+              
+              <path d="M215 40 H230 M225 37 L230 40 L225 43" stroke="var(--primary)" stroke-width="1.2" />
+              
+              <rect x="230" y="25" width="70" height="30" rx="3" fill="rgba(16,185,129,0.05)" stroke="var(--success)" stroke-width="1.2" />
+              <text x="265" y="42" text-anchor="middle" font-size="7" fill="#FFFFFF">Update Memory</text>
+              
+              <path d="M300 40 H315 M310 37 L315 40 L310 43" stroke="var(--primary)" stroke-width="1.2" />
+              
+              <circle cx="325" cy="40" r="10" fill="rgba(79,70,229,0.1)" stroke="var(--primary)" stroke-width="1.2" />
+              <text x="325" y="42" text-anchor="middle" font-size="5" fill="#FFFFFF" font-weight="700">END</text>
+            </svg>
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--card-border); padding-top: 0.4rem; font-size: 0.65rem; color: var(--secondary); font-weight: 700; text-align: center;">Multi-Node Stateful Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    By routing execution through Load Memory first and finishing at Update Memory, the system behaves symmetrically.
+  </aside>
+</section>
+
+<!-- Slide 11: Step 9 - Updated Project Structure -->
+<section data-section="Hands-on 2" id="slide-step9-structure">
+  <div class="slide-content-wrapper">
+    <div class="slide-header animated-element fadeInUp">
+      <div class="slide-subtitle">Step 9</div>
+      <h2>Updated Project Structure</h2>
+      <p>Split the project into small, focused files — one file, one job. Easier to build, easier to fix.</p>
+    </div>
+
+    <div class="split-layout animated-element scaleIn delay-2">
+      <!-- Left Panel: Prompt -->
+      <div class="split-left-pane">
+        <div class="presentation-card glass-panelHighlighted" style="background: rgba(79,70,229,0.04); border-color: var(--primary);">
+          <button class="copy-btn" onclick="copyToClipboard(this, '.prompt-text')" title="Copy Prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <small style="color: var(--primary); font-weight: 700; text-transform: uppercase;">AI assistant Prompt</small>
+          <div class="prompt-text" style="font-size: 0.85rem !important; line-height: 1.4 !important; color:#FFFFFF; margin-top: 0.5rem !important; font-family: monospace; white-space: pre-wrap;">"Reorganize the project workspace:
+Create the following directories and files:
+career-coach/
+├── app.py
+├── graph.py
+├── state.py
+├── nodes.py
+├── prompts.py
+├── memory.py
+├── checkpointer.py
+├── llm.py
+├── config.py
+└── requirements.txt"</div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Simplified -->
+      <div class="split-right-pane">
+        <div class="presentation-card glass-panel" style="justify-content: space-between;">
+          <div>
+
+            <!-- Analogy -->
+            <div style="background: rgba(79,70,229,0.08); border: 1px solid var(--primary); border-radius: 8px; padding: 0.5rem 0.8rem; margin-bottom: 0.7rem; display: flex; align-items: flex-start; gap: 0.6rem;">
+              <span style="font-size: 1.3rem; flex-shrink: 0;">🍳</span>
+              <div>
+                <div style="font-size: 0.75rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.15rem;">Think of it like a professional kitchen</div>
+                <div style="font-size: 0.69rem; color: var(--text-muted); line-height: 1.4;">One chef doesn't do everything. There's a prep station, a grill, a pastry section. Each file has one clear job — so anyone can jump in and know exactly where to look.</div>
+              </div>
+            </div>
+
+            <!-- File breakdown -->
+            <div style="font-size: 0.64rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">Each file, one job:</div>
+            <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+
+              <div style="display: flex; gap: 0.5rem; align-items: center; padding: 0.28rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--secondary); font-size: 0.61rem; flex-shrink: 0; min-width: 100px;">state.py</code>
+                <span style="font-size: 0.64rem; color: var(--text-muted);">Defines what the agent remembers — the user profile schema</span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center; padding: 0.28rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--highlight); font-size: 0.61rem; flex-shrink: 0; min-width: 100px;">memory.py</code>
+                <span style="font-size: 0.64rem; color: var(--text-muted);">load_memory() &amp; update_memory() — the read/write helpers</span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center; padding: 0.28rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--primary); font-size: 0.61rem; flex-shrink: 0; min-width: 100px;">nodes.py</code>
+                <span style="font-size: 0.64rem; color: var(--text-muted);">The actual LLM logic — what happens at each graph node</span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center; padding: 0.28rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--success); font-size: 0.61rem; flex-shrink: 0; min-width: 100px;">graph.py</code>
+                <span style="font-size: 0.64rem; color: var(--text-muted);">Assembles the nodes into a graph and compiles it with MemorySaver</span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center; padding: 0.28rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--secondary); font-size: 0.61rem; flex-shrink: 0; min-width: 100px;">prompts.py</code>
+                <span style="font-size: 0.64rem; color: var(--text-muted);">All prompt templates — easy to tweak without touching logic</span>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center; padding: 0.28rem 0.5rem; background: rgba(255,255,255,0.03); border-radius: 5px; border: 1px solid var(--card-border);">
+                <code style="color: var(--primary); font-size: 0.61rem; flex-shrink: 0; min-width: 100px;">app.py</code>
+                <span style="font-size: 0.64rem; color: var(--text-muted);">Streamlit UI — what the user sees and interacts with</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    Ask: "What happens if you put everything in one file?" It gets messy fast. Clean separation = faster debugging.
+  </aside>
+</section>
